@@ -16,7 +16,7 @@ linked here so that statements in our docs can be checked.
 | Source | Used for |
 |---|---|
 | [mikrocontroller.net topic 164874](https://www.mikrocontroller.net/topic/164874) "Ritto TwinBus" | bus voltages from other installations, a Saleae logic capture of a bus (decoded in `tools/protocol/twinbus_decode.py`; the capture itself is not included), a drawing of the 4573 supply's line feed |
-| YouTube video `ZrkAWSemDC8` (scope frames of a TwinBus) | first DC-coupled look at the bus before our own measurements (frames not included) |
+| [GreatScott!](https://www.youtube.com/@greatscottlab), YouTube video [`ZrkAWSemDC8`](https://www.youtube.com/watch?v=ZrkAWSemDC8): DC-coupled scope shots of a TwinBus | first look at the real bus levels and telegram timing, before our own measurements. Thanks to GreatScott! for showing them (frames not included) |
 | [Doorman S3](https://github.com/AzonInc/Doorman) (TCS:Bus gateway) | comparison: a gateway for a different bus; why its approach (DC divider, hard short) does not fit TwinBus, see `docs/progress_2026-12-15.md` |
 
 ## Parts

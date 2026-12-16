@@ -97,6 +97,15 @@ The called phone acknowledges 50 ms later. Its telegram is four times stronger, 
 Telegrams from other installations are very welcome: other door stations, more phones, video units,
 learning sequences. Please open an issue with the `EVENT` lines and a description of what you did.
 
+## Acknowledgements
+
+- [GreatScott!](https://www.youtube.com/@greatscottlab): the oscilloscope shots of a TwinBus in his
+  [video](https://www.youtube.com/watch?v=ZrkAWSemDC8) gave the first DC-coupled look at the bus levels and telegram timing.
+- The contributors to the [mikrocontroller.net TwinBus thread](https://www.mikrocontroller.net/topic/164874), whose
+  logic capture, voltage readings and supply drawing were the starting point for the protocol decode.
+
+See [docs/references.md](docs/references.md) for all sources.
+
 ## Legal
 
 - This is an independent interoperability project. It is **not affiliated with, endorsed or supported by
