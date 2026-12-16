@@ -9,16 +9,7 @@ Raw captures: `derived/scope/bell1_bus.csv` (DC), `derived/scope/bell2_bus.csv` 
 
 ## 1. The bus is a current loop with a DC feed
 
-```
-        Supply                                  Station (e.g. 7630)
-   ┌───────────────────┐        a          ┌──────────────────────────────┐
-   │  DC source ≈30 V  ├──[ "choke" ]──────┼──┬──[bridge]──┬── LINE+       │
-   │                   │                   │  │            │               │
-   │  receiver: senses │                   │  │     current sink (data)    │
-   │  voltage on a/b   │                   │  │     current source (mic)   │
-   │                   ├───────────────────┼──┘            │               │
-   └───────────────────┘        b          └───────────────┴── GND ───────┘
-```
+![Electrical model of the bus](img/bus_model.svg)
 
 - The supply feeds DC through an **electronic choke**: low resistance for DC, high impedance at audio and
   data frequencies. A station that changes its current draw therefore changes the **voltage** on the pair,

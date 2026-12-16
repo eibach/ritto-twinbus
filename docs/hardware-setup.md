@@ -26,18 +26,14 @@ flowchart LR
 
 ## Circuit as built
 
-```
- a ──┤C1 100n X2├──[R1 2k2]──┐            ┌────────────────┬───────────── IN  (LM393 module)
-                              ║ T1         ║                 │
-                              ║ 600:600    ║               LED ▲▼ LED   (red LEDs, ≈ ±1.8 V clamp)
- b ───────────────────────────┘            └────────────────┴─── VMID 1.65 V (10 k / 10 k from 3V3, 10 µF)
+![Receive tap as built](img/rx_tap.svg)
 
- LM393 module (EG393, "BUCCK_LM393_PT_V1.1"), modified:
-   removed R1 (10 k IN→G) and C1, C2, C4 (input low-pass)
-   added 1 MΩ from pin 1 (output A) to pin 3 (IN+ A)  → ≈ 33 mV hysteresis
-   trimmer (pin 2, IN− A) set to ≈ VMID
-   powered from 3V3; OUT → ESP32-S3 GPIO 4
-```
+Changes to the LM393 module (EG393, "BUCCK_LM393_PT_V1.1"):
+
+- removed R1 (10 k from IN to G) and C1, C2, C4 (input low-pass);
+- added 1 MΩ from pin 1 (output A) to pin 3 (IN+ A): ≈ 33 mV hysteresis;
+- trimmer (pin 2, IN− A) set to ≈ VMID;
+- powered from 3V3; OUT → ESP32-S3 GPIO 4.
 
 | Part | Value | Notes |
 |---|---|---|

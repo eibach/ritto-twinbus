@@ -73,7 +73,7 @@ The called phone acknowledges 50 ms later. Its telegram is four times stronger, 
 | `tools/protocol/` | Offline decoders (ESP logs, Saleae `.sal` files) |
 | `tools/scope/zt703s.py` | Remote control and capture for the ZOYI ZT703S scope |
 | `tools/esp32/` | Serial logger, secrets generator |
-| `tools/docs/make_figures.py` | Draws the figures in `docs/img/` from the scope captures |
+| `tools/docs/` | `make_figures.py` draws the measurement figures in `docs/img/` from the scope captures; `make_schematics.py` draws the circuit figures (schemdraw) |
 | `derived/scope/` | Scope captures (CSV + PNG) |
 | `captures/esp32/` | Receiver logs from the bench and the house bus |
 | `photos/7630-own/`, `derived/` | Photos of our 7630 and the registered/labelled images derived from them |
@@ -105,7 +105,15 @@ learning sequences. Please open an issue with the `EVENT` lines and a descriptio
 - No Ritto firmware is read out, included or distributed. No Ritto documentation is included; see
   [references.md](docs/references.md) for links.
 - The 7630 schematic is our own work, rebuilt from measurements of a device we own, for interoperability.
-- `docs/codec/sparkfun_wm8960_breakout.sch` © SparkFun Electronics, CC BY-SA 4.0.
 - Working on a live installation is at your own risk. The bus carries ≈ 30 V DC, which is harmless to touch,
   but a wrong load can disable the whole intercom.
-- **License:** not chosen yet (to be decided before the repository is made public).
+
+## License
+
+| What | License |
+|---|---|
+| **Code**: `firmware/`, `tools/`, and the scripts in `interface/receive/` and `schematic/` (`*.py`, `*.c`, `*.h`, CMake files) | [MIT](LICENSE) |
+| **Documentation and data**: `README.md`, `docs/` (text and figures), the reverse-engineered schematic and board in `kicad/`, `schematic/index.html`, `interface/receive/receive_interface.html`, photos, measurement data (`derived/`, `captures/`) | [CC BY-SA 4.0](LICENSE-docs) |
+| `docs/codec/sparkfun_wm8960_breakout.sch` | © SparkFun Electronics, CC BY-SA 4.0 (third party, unchanged) |
+
+© 2026 Dirk Eibach.

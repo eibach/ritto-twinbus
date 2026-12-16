@@ -60,10 +60,12 @@ not the data rate.
 | Separators | 3H between the words of a group; a **213 µs** level after words 9, 18 and 27 | |
 | Total | | **≈ 39–41 ms** |
 
-So a telegram carries **36 binary symbols** (A/B), written here in 4 groups of 9:
+So a telegram carries **36 binary symbols** (A/B), written here in 4 groups of 9. Example, bell 1 from the
+door station:
 
-    g1        g2        g3        g4
-    AAABABBBA ABBBABBAB AABAABAAA ABAAAAAAB      ← bell 1 from the door station
+| Group 1 | Group 2 | Group 3 | Group 4 |
+|---|---|---|---|
+| `AAABABBBA` | `ABBBABBAB` | `AABAABAAA` | `ABAAAAAAB` |
 
 A and B differ only in how long the run of "1"s is (8 vs 4 bits). In effect each word is one
 pulse-width-coded symbol of 0.78 ms (word + sync); the FM0 layer below it gives clock recovery.

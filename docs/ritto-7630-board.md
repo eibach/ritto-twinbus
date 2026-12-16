@@ -59,20 +59,20 @@ voltage changes on a/b (see [line-physics.md](line-physics.md)).
 The project is in `kicad/`: a hierarchical schematic and a board with our photos on user layers
 (User.1 front, User.2 back copper, User.3 via numbers), so every trace can be checked against the photo.
 Both are **generated** from `tools/kicad/board_data.py`; see [kicad_re_status.md](kicad_re_status.md) for
-the workflow, the checks and the list of open connections. PDF: `kicad/ritto7630_schematic.pdf`.
+the workflow, the checks and the list of open connections.
 
-| Sheet | |
+**Schematic: [kicad/ritto7630_schematic.pdf](../kicad/ritto7630_schematic.pdf)** (8 pages, A3)
+
+| Page | Sheet |
 |---|---|
-| Overview | [ritto7630.svg](img/ritto7630/ritto7630.svg) |
-| Bus entry and supply | [ritto7630-bus_supply.svg](img/ritto7630/ritto7630-bus_supply.svg) |
-| Transmit | [ritto7630-tx.svg](img/ritto7630/ritto7630-tx.svg) |
-| Audio (mic, earpiece, receive slicer) | [ritto7630-audio.svg](img/ritto7630/ritto7630-audio.svg) |
-| Microcontroller | [ritto7630-mcu.svg](img/ritto7630/ritto7630-mcu.svg) |
-| ED input | [ritto7630-ed_input.svg](img/ritto7630/ritto7630-ed_input.svg) |
-| Buttons, LEDs | [ritto7630-ui.svg](img/ritto7630/ritto7630-ui.svg) |
-| Parts not yet assigned | [ritto7630-misc.svg](img/ritto7630/ritto7630-misc.svg) |
-
-![Transmit stage](img/ritto7630/ritto7630-tx.svg)
+| 1 | Overview: blocks and the signals between them |
+| 2 | Bus entry and supply (bridge, LINE+, VDD regulator) |
+| 3 | ED input (floor-call contact, optocoupler) |
+| 4 | Transmit (390 Ω + Darlington current sink) |
+| 5 | Audio: microphone current source, earpiece driver, earpiece reference |
+| 6 | Microcontroller (PIC16F628A), hook reed switch |
+| 7 | Buttons and LEDs |
+| 8 | Parts not yet assigned to a block, including the receive slicer Q7/Q8 |
 
 ## How the board was traced
 
