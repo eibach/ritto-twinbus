@@ -1,4 +1,4 @@
-# ritto-twinbus: an open, self-built station for the Ritto TwinBus door intercom
+# ritto-twinbus: an open, self-built station on the Ritto TwinBus door intercom bus
 
 **Goal:** a station of our own design that sits on a Ritto TwinBus two-wire bus **as an equal participant**.
 It should hear the bells, open the door and, eventually, carry speech to and from the door station
