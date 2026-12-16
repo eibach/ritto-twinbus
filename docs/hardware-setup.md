@@ -17,7 +17,7 @@ flowchart LR
     subgraph esp["ESP side (USB powered)"]
         T1S["T1 secondary"] --> CL["clamp<br/>2 antiparallel LEDs"]
         CL --> CMP["LM393 module<br/>modified, 33 mV hysteresis"]
-        BIAS["1.65 V bias<br/>10 k / 10 k + 10 µF"] --> T1S
+        BIAS["1.65 V bias<br/>10 k / 10 k + 100 nF"] --> T1S
         CMP -->|"OUT → GPIO 4"| MCU["ESP32-S3<br/>RMT receive, FM0 decode"]
         MCU -->|"Wi-Fi, MQTT"| HA["Home Assistant"]
     end
@@ -41,7 +41,7 @@ Changes to the LM393 module (EG393, "BUCCK_LM393_PT_V1.1"):
 | R1 | 2.2 kΩ | 4.7 k distorted the weak door-station telegrams |
 | T1 | 600:600 audio transformer, ≈ 140 Ω per winding | isolation; passes 8/16 kHz |
 | Clamp | 2 red LEDs antiparallel | stand-in for 1N4148 / BAT54S; IN swings ≈ −0.1…3.5 V on phone telegrams, harmless for the module (10 k series resistor on the module) |
-| Bias | 10 k / 10 k from 3V3, 10 µF | VMID = 1.65 V; the 10 µF is essential |
+| Bias | 10 k / 10 k from 3V3, 100 nF | VMID = 1.65 V. The secondary and the comparator − input both sit on VMID, so ripple there is common mode |
 | Slicer | LM393 module, modified (photo below) | without the hysteresis mod it chatters at 16 kHz |
 | MCU | ESP32-S3 DevKit (N16R8) | RMT RX on GPIO 4, USB-UART log at 921600 Bd |
 

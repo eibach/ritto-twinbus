@@ -115,7 +115,7 @@ Captures in `derived/scope/fe_*` (CSV + PNG).
   transistor base (inverting stage, R6 5.1 k pull-up at OUT). **No hysteresis.** Photos in
   `interface/receive/lm393_module/` (front, back, pins_labelled, modded, modded2).
 - Mod: removed R1, C1, C2, C4; added 1 M (1004) from R9 right (pin 1) to R3 right (pin 3) → ≈33 mV hysteresis.
-  Secondary top → IN directly, secondary bottom → 1.65 V bias (10 k/10 k + 10 µF). Bias now reads 1.6 V
+  Secondary top → IN directly, secondary bottom → 1.65 V bias (10 k/10 k + 100 nF). Bias now reads 1.6 V
   at IN (R1 had pulled it to 1.13 V). Trimmer set by meter (pin 2 ≈ pin 3).
 - Result (generator 0–4095 codes ≈ 3.3 Vpp; IN 1.2–1.5 Vpp around 1.5–1.6 V), `derived/scope/fe_mod2_*`:
   8 and 16 kHz, sine and square: one output edge per input crossing, **no glitches**.

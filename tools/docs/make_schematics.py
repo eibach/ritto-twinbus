@@ -109,9 +109,9 @@ def rx_tap():
         # ---- bias VMID ----
         d += elm.Line().at(b_a.center).down(1.6)
         d += (vmid := elm.Dot().label("VMID 1.65 V", loc="left"))
-        d += elm.Capacitor(polar=True).down(1.6).reverse()
+        d += elm.Capacitor().down(1.6)
         d += elm.Ground()
-        d += elm.Label().at((vmid.center[0] - 0.5, vmid.center[1] - 0.8)).label("10 µF", halign="right")
+        d += elm.Label().at((vmid.center[0] - 0.5, vmid.center[1] - 0.8)).label("100 nF", halign="right")
         d += elm.Line().at(vmid.center).right(4.2)
         d += (n := elm.Dot())
         d += elm.Resistor().up(1.8)
