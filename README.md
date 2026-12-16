@@ -99,7 +99,7 @@ learning sequences. Please open an issue with the `EVENT` lines and a descriptio
 
 ## Acknowledgements
 
-- [GreatScott!](https://www.youtube.com/@greatscottlab): the oscilloscope shots of a TwinBus in his
+- [GreatScott!](https://www.youtube.com/@greatscottlab): the oscilloscope shots of a TwinBus in the
   [video](https://www.youtube.com/watch?v=ZrkAWSemDC8) gave the first DC-coupled look at the bus levels and telegram timing.
 - The contributors to the [mikrocontroller.net TwinBus thread](https://www.mikrocontroller.net/topic/164874), whose
   logic capture, voltage readings and supply drawing were the starting point for the protocol decode.
