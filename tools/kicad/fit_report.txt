@@ -1,0 +1,99 @@
+BR1    Package_TO_SOT_SMD:TO-269AA                   rot 270  rms  0.05 mm
+C1     Capacitor_SMD:CP_Elec_6.3x7.7                 rot   0  rms  0.02 mm
+C10    Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.14 mm
+C11    Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.24 mm
+C12    Capacitor_SMD:C_1206_3216Metric               rot 270  rms  0.14 mm
+C13    Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.03 mm
+C14    Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.14 mm
+C2     Capacitor_SMD:CP_Elec_5x5.4                   rot   0  rms  0.08 mm
+C3     Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.14 mm
+C4     Capacitor_SMD:C_1206_3216Metric               rot 270  rms  0.39 mm  <-- check
+C5     Capacitor_SMD:C_1206_3216Metric               rot 270  rms  0.39 mm  <-- check
+C6     Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.14 mm
+C7     Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.20 mm
+C8     Capacitor_SMD:C_1206_3216Metric               rot   0  rms  0.20 mm
+C9     Capacitor_SMD:C_1206_3216Metric               rot 270  rms  0.24 mm
+D1     Diode_SMD:D_MiniMELF                          rot 180  rms  0.15 mm
+D2     Diode_SMD:D_MiniMELF                          rot   0  rms  0.06 mm
+D3     Diode_SMD:D_MiniMELF                          rot 270  rms  0.25 mm
+D4     Diode_SMD:D_MiniMELF                          rot 180  rms  0.06 mm
+D5     Diode_SMD:D_MiniMELF                          rot  90  rms  0.15 mm
+D6     Diode_SMD:D_MiniMELF                          rot   0  rms  0.00 mm
+J1     ritto7630:Fingers_Top_7                       rot   0  rms  0.00 mm
+J2     ritto7630:Jack_4P4C_Handset                   rot   0  rms  0.00 mm
+J3     ritto7630:Fingers_Bottom_7                    rot   0  rms  0.00 mm
+JP1    ritto7630:Pads_X1X2                           rot   0  rms  0.00 mm
+LED1   LED_SMD:LED_0805_2012Metric                   rot 270  rms  0.11 mm
+LED2   LED_SMD:LED_0805_2012Metric                   rot  90  rms  0.30 mm
+NP1    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.32 mm
+NP2    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.12 mm
+NP3    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.42 mm  <-- check
+NP4    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.32 mm
+Q1     Package_TO_SOT_SMD:SOT-89-3                   rot 180  rms  0.08 mm
+Q10    Package_TO_SOT_SMD:SOT-23                     rot  90  rms  0.43 mm  <-- check
+Q2     Package_TO_SOT_SMD:SOT-89-3                   rot 270  rms  0.04 mm
+Q3     Package_TO_SOT_SMD:SOT-223                    rot  90  rms  0.17 mm
+Q4     Package_TO_SOT_SMD:SOT-23                     rot 270  rms  0.33 mm
+Q5     Package_TO_SOT_SMD:SOT-23                     rot 270  rms  0.55 mm  <-- check
+Q6     Package_TO_SOT_SMD:SOT-23                     rot   0  rms  0.46 mm  <-- check
+Q7     Package_TO_SOT_SMD:SOT-23                     rot 270  rms  0.28 mm
+Q8     Package_TO_SOT_SMD:SOT-23                     rot  90  rms  0.34 mm
+Q9     Package_TO_SOT_SMD:SOT-23                     rot 270  rms  0.40 mm  <-- check
+R1     Resistor_SMD:R_2010_5025Metric                rot 270  rms  0.45 mm  <-- check
+R10    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.38 mm  <-- check
+R11    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.25 mm
+R12    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.25 mm
+R13    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.25 mm
+R14    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.19 mm
+R15    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.23 mm
+R16    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.23 mm
+R17    Resistor_SMD:R_2010_5025Metric                rot   0  rms  0.51 mm  <-- check
+R18    Resistor_SMD:R_2010_5025Metric                rot 270  rms  0.60 mm  <-- check
+R19    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.23 mm
+R2     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.23 mm
+R20    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.13 mm
+R21    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.13 mm
+R22    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.26 mm
+R23    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.06 mm
+R24    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.17 mm
+R25    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.13 mm
+R26    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.25 mm
+R27    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.13 mm
+R28    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.13 mm
+R29    Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.15 mm
+R3     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.23 mm
+R30    Resistor_SMD:R_1206_3216Metric                rot 270  rms  0.04 mm
+R4     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.26 mm
+R5     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.23 mm
+R6     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.13 mm
+R7     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.09 mm
+R8     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.09 mm
+R9     Resistor_SMD:R_1206_3216Metric                rot   0  rms  0.26 mm
+SW1    Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92    rot   0  rms  0.44 mm  ?->['1', '1', '2']  <-- check
+SW2    Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92    rot  90  rms  0.29 mm  ?->['2', '1', '2']
+SW3    Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92    rot  90  rms  0.98 mm  ?->['1', '2', '1', '2']  <-- check
+SW4    ritto7630:Reed_MEDER_JO3                      rot   0  rms  0.00 mm
+TP1    TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP10   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP11   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP12   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP13   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP14   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP15   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP16   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP17   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP18   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP19   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP2    TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP20   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP21   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP22   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP23   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP24   TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP3    TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP4    TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP5    TestPoint:TestPoint_Pad_D2.0mm                rot   0  rms  0.00 mm
+TP6    TestPoint:TestPoint_Pad_D1.0mm                rot   0  rms  0.00 mm
+TP7    TestPoint:TestPoint_Pad_D1.0mm                rot   0  rms  0.00 mm
+U1     Package_SO:SOIC-18W_7.5x11.6mm_P1.27mm        rot   0  rms  0.67 mm  <-- check
+U2     Package_SO:SO-4_4.4x3.6mm_P2.54mm             rot   0  rms  0.12 mm

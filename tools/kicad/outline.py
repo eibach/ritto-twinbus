@@ -1,0 +1,15 @@
+"""Board outline from the front photo (green laminate + finger copper) -> outline_px.json"""
+import json, os, cv2, numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(HERE))
+im=cv2.imread(os.path.join(ROOT,'photos/7630-own/front_sharp.jpg')); hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV)
+m=((hsv[...,0]>35)&(hsv[...,0]<95)&(hsv[...,1]>70)&(hsv[...,2]>40)).astype(np.uint8)
+m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((9,9),np.uint8))
+m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((35,35),np.uint8))
+n,lab,st,_=cv2.connectedComponentsWithStats(m)
+k=1+np.argmax(st[1:,cv2.CC_STAT_AREA]); m=(lab==k).astype(np.uint8)
+# fill holes (mounting holes, jack, fingers inside)
+ff=m.copy(); h,w=m.shape; mask=np.zeros((h+2,w+2),np.uint8); cv2.floodFill(ff,mask,(0,0),1); m=m|(1-ff)
+c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); c=max(c,key=cv2.contourArea)
+p=cv2.approxPolyDP(c,4.0,True).reshape(-1,2).tolist()
+json.dump(p,open(os.path.join(HERE,'outline_px.json'),'w')); print(len(p),cv2.boundingRect(c))
+dbg=im.copy(); cv2.polylines(dbg,[np.array(p)],True,(255,0,255),5); cv2.imwrite('/tmp/claude-1000/s/289920636074/scratchpad/outline.jpg',cv2.resize(dbg,(1106,830)))

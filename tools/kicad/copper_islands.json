@@ -1,0 +1,1905 @@
+[
+ {
+  "id": 19,
+  "verdict": "conflict",
+  "terminals": [
+   "v1",
+   "v13"
+  ],
+  "nets": [
+   "LINE+",
+   "P1_LED"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   871,
+   61,
+   1485,
+   238
+  ],
+  "area": 14952
+ },
+ {
+  "id": 64,
+  "verdict": "ok",
+  "terminals": [
+   "R14.2",
+   "v4"
+  ],
+  "nets": [
+   "MIC_SW"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1064,
+   173,
+   1094,
+   199
+  ],
+  "area": 312
+ },
+ {
+  "id": 81,
+  "verdict": "ok",
+  "terminals": [
+   "Q1.1",
+   "R20.2",
+   "R21.2"
+  ],
+  "nets": [
+   "TX_R"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1677,
+   196,
+   1703,
+   331
+  ],
+  "area": 1799
+ },
+ {
+  "id": 100,
+  "verdict": "ok",
+  "terminals": [
+   "Q5.2",
+   "v11"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   731,
+   212,
+   1183,
+   498
+  ],
+  "area": 14975
+ },
+ {
+  "id": 117,
+  "verdict": "ok",
+  "terminals": [
+   "R20.1",
+   "v16"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1527,
+   254,
+   1589,
+   275
+  ],
+  "area": 1319
+ },
+ {
+  "id": 119,
+  "verdict": "ok",
+  "terminals": [
+   "R19.1",
+   "v16"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1481,
+   269,
+   1507,
+   295
+  ],
+  "area": 432
+ },
+ {
+  "id": 123,
+  "verdict": "ok",
+  "terminals": [
+   "TP2.1",
+   "v15"
+  ],
+  "nets": [
+   "ED1"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   202,
+   285,
+   214,
+   304
+  ],
+  "area": 151
+ },
+ {
+  "id": 138,
+  "verdict": "ok",
+  "terminals": [
+   "R19.2",
+   "v17"
+  ],
+  "nets": [
+   "TX_R"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1564,
+   304,
+   1593,
+   318
+  ],
+  "area": 391
+ },
+ {
+  "id": 151,
+  "verdict": "conflict",
+  "terminals": [
+   "R19.2",
+   "U1.17"
+  ],
+  "nets": [
+   "RA0_TX",
+   "TX_R"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1547,
+   330,
+   1559,
+   357
+  ],
+  "area": 350
+ },
+ {
+  "id": 153,
+  "verdict": "ok",
+  "terminals": [
+   "Q5.1",
+   "R15.1"
+  ],
+  "nets": [
+   "Q5_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   978,
+   339,
+   1013,
+   352
+  ],
+  "area": 468
+ },
+ {
+  "id": 154,
+  "verdict": "ok",
+  "terminals": [
+   "R15.2",
+   "v23"
+  ],
+  "nets": [
+   "RA3_MIC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1101,
+   339,
+   1153,
+   388
+  ],
+  "area": 889
+ },
+ {
+  "id": 157,
+  "verdict": "conflict",
+  "terminals": [
+   "R21.1",
+   "U1.16"
+  ],
+  "nets": [
+   "RA0_TX",
+   "RA7_OSC1"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1566,
+   357,
+   1623,
+   410
+  ],
+  "area": 951
+ },
+ {
+  "id": 168,
+  "verdict": "ok",
+  "terminals": [
+   "Q5.3",
+   "v22"
+  ],
+  "nets": [
+   "MIC_SW"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   965,
+   376,
+   1042,
+   415
+  ],
+  "area": 1143
+ },
+ {
+  "id": 171,
+  "verdict": "conflict",
+  "terminals": [
+   "U1.1",
+   "U1.2"
+  ],
+  "nets": [
+   "RA2",
+   "RA3_MIC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1282,
+   384,
+   1293,
+   388
+  ],
+  "area": 45
+ },
+ {
+  "id": 174,
+  "verdict": "new",
+  "terminals": [
+   "R16.2",
+   "v22"
+  ],
+  "nets": [
+   "MIC_SW"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1066,
+   390,
+   1079,
+   398
+  ],
+  "area": 87
+ },
+ {
+  "id": 177,
+  "verdict": "ok",
+  "terminals": [
+   "U1.2",
+   "v24"
+  ],
+  "nets": [
+   "RA3_MIC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1242,
+   398,
+   1250,
+   410
+  ],
+  "area": 89
+ },
+ {
+  "id": 185,
+  "verdict": "ok",
+  "terminals": [
+   "C11.2",
+   "v26"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1707,
+   406,
+   1712,
+   417
+  ],
+  "area": 59
+ },
+ {
+  "id": 188,
+  "verdict": "conflict",
+  "terminals": [
+   "C11.1",
+   "U1.15"
+  ],
+  "nets": [
+   "RA6_CLKOUT",
+   "RA7_OSC1"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1565,
+   409,
+   1621,
+   443
+  ],
+  "area": 814
+ },
+ {
+  "id": 192,
+  "verdict": "new",
+  "terminals": [
+   "BR1.1",
+   "v21"
+  ],
+  "nets": [
+   "BUS_A"
+  ],
+  "unnamed": [
+   "N_v20_v21"
+  ],
+  "unknown": [],
+  "bbox": [
+   250,
+   420,
+   263,
+   425
+  ],
+  "area": 76
+ },
+ {
+  "id": 210,
+  "verdict": "ok",
+  "terminals": [
+   "Q2.1",
+   "R16.1"
+  ],
+  "nets": [
+   "MIC_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1022,
+   437,
+   1055,
+   483
+  ],
+  "area": 733
+ },
+ {
+  "id": 219,
+  "verdict": "ok",
+  "terminals": [
+   "Q6.1",
+   "v44"
+  ],
+  "nets": [
+   "Q6_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   522,
+   454,
+   584,
+   573
+  ],
+  "area": 1942
+ },
+ {
+  "id": 222,
+  "verdict": "ok",
+  "terminals": [
+   "D4.1",
+   "v28"
+  ],
+  "nets": [
+   "MIC_SUP"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   479,
+   456,
+   500,
+   478
+  ],
+  "area": 240
+ },
+ {
+  "id": 232,
+  "verdict": "new",
+  "terminals": [
+   "U1.3",
+   "U1.4"
+  ],
+  "nets": [
+   "MCLR"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "U1.3"
+  ],
+  "bbox": [
+   1285,
+   481,
+   1289,
+   485
+  ],
+  "area": 22
+ },
+ {
+  "id": 236,
+  "verdict": "conflict",
+  "terminals": [
+   "C9.2",
+   "U1.4"
+  ],
+  "nets": [
+   "GND",
+   "MCLR"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1226,
+   489,
+   1249,
+   509
+  ],
+  "area": 344
+ },
+ {
+  "id": 238,
+  "verdict": "ok",
+  "terminals": [
+   "Q2.3",
+   "v31"
+  ],
+  "nets": [
+   "MIC_SUP"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   922,
+   490,
+   957,
+   524
+  ],
+  "area": 584
+ },
+ {
+  "id": 240,
+  "verdict": "conflict",
+  "terminals": [
+   "C12.1",
+   "U1.13"
+  ],
+  "nets": [
+   "PGD",
+   "VDD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1564,
+   492,
+   1585,
+   510
+  ],
+  "area": 285
+ },
+ {
+  "id": 241,
+  "verdict": "ok",
+  "terminals": [
+   "C13.1",
+   "v34"
+  ],
+  "nets": [
+   "VDD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1769,
+   493,
+   1783,
+   514
+  ],
+  "area": 280
+ },
+ {
+  "id": 245,
+  "verdict": "conflict",
+  "terminals": [
+   "Q2.2",
+   "Q2.3"
+  ],
+  "nets": [
+   "MIC",
+   "MIC_SUP"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   982,
+   502,
+   997,
+   510
+  ],
+  "area": 70
+ },
+ {
+  "id": 247,
+  "verdict": "ok",
+  "terminals": [
+   "U1.4",
+   "v32"
+  ],
+  "nets": [
+   "MCLR"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1302,
+   505,
+   1309,
+   511
+  ],
+  "area": 34
+ },
+ {
+  "id": 251,
+  "verdict": "ok",
+  "terminals": [
+   "C13.2",
+   "D1.2"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1851,
+   518,
+   1882,
+   542
+  ],
+  "area": 672
+ },
+ {
+  "id": 252,
+  "verdict": "ok",
+  "terminals": [
+   "D4.2",
+   "R2.1"
+  ],
+  "nets": [
+   "LINE+"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   370,
+   520,
+   561,
+   616
+  ],
+  "area": 3442
+ },
+ {
+  "id": 254,
+  "verdict": "ok",
+  "terminals": [
+   "C13.1",
+   "R22.2"
+  ],
+  "nets": [
+   "VDD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1739,
+   520,
+   1763,
+   540
+  ],
+  "area": 365
+ },
+ {
+  "id": 256,
+  "verdict": "ok",
+  "terminals": [
+   "C1.1",
+   "Q6.2"
+  ],
+  "nets": [
+   "VREF_C100"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   573,
+   522,
+   692,
+   570
+  ],
+  "area": 2389
+ },
+ {
+  "id": 259,
+  "verdict": "conflict",
+  "terminals": [
+   "U1.5",
+   "v36"
+  ],
+  "nets": [
+   "GND",
+   "RB0"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1176,
+   527,
+   1249,
+   543
+  ],
+  "area": 1002
+ },
+ {
+  "id": 266,
+  "verdict": "ok",
+  "terminals": [
+   "Q4.2",
+   "v54"
+  ],
+  "nets": [
+   "VDD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1721,
+   549,
+   1780,
+   640
+  ],
+  "area": 2042
+ },
+ {
+  "id": 268,
+  "verdict": "conflict",
+  "terminals": [
+   "U1.5",
+   "U1.6"
+  ],
+  "nets": [
+   "GND",
+   "RB0"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1278,
+   550,
+   1293,
+   555
+  ],
+  "area": 71
+ },
+ {
+  "id": 270,
+  "verdict": "ok",
+  "terminals": [
+   "BR1.4",
+   "v41"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   265,
+   563,
+   298,
+   622
+  ],
+  "area": 655
+ },
+ {
+  "id": 271,
+  "verdict": "conflict",
+  "terminals": [
+   "TP13.1",
+   "U1.6"
+  ],
+  "nets": [
+   "RB0",
+   "RB1_TP"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1203,
+   563,
+   1249,
+   576
+  ],
+  "area": 595
+ },
+ {
+  "id": 272,
+  "verdict": "ok",
+  "terminals": [
+   "C12.2",
+   "v47"
+  ],
+  "nets": [],
+  "unnamed": [
+   "N_C12_2"
+  ],
+  "unknown": [],
+  "bbox": [
+   1608,
+   563,
+   1622,
+   575
+  ],
+  "area": 83
+ },
+ {
+  "id": 273,
+  "verdict": "new",
+  "terminals": [
+   "TP18.1",
+   "U1.12"
+  ],
+  "nets": [
+   "PGC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1563,
+   566,
+   1589,
+   732
+  ],
+  "area": 2065
+ },
+ {
+  "id": 277,
+  "verdict": "ok",
+  "terminals": [
+   "C4.2",
+   "R1.2"
+  ],
+  "nets": [
+   "ED_K"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   68,
+   580,
+   161,
+   1185
+  ],
+  "area": 8009
+ },
+ {
+  "id": 284,
+  "verdict": "ok",
+  "terminals": [
+   "v48",
+   "v67"
+  ],
+  "nets": [
+   "PGD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1605,
+   596,
+   1671,
+   730
+  ],
+  "area": 2115
+ },
+ {
+  "id": 286,
+  "verdict": "ok",
+  "terminals": [
+   "R23.2",
+   "v49"
+  ],
+  "nets": [
+   "LINE+"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1974,
+   600,
+   1989,
+   613
+  ],
+  "area": 146
+ },
+ {
+  "id": 292,
+  "verdict": "ok",
+  "terminals": [
+   "TP13.1",
+   "v57"
+  ],
+  "nets": [
+   "RB1_TP"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1175,
+   609,
+   1197,
+   656
+  ],
+  "area": 611
+ },
+ {
+  "id": 293,
+  "verdict": "ok",
+  "terminals": [
+   "Q8.2",
+   "v42"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   94,
+   613,
+   577,
+   1092
+  ],
+  "area": 23616
+ },
+ {
+  "id": 296,
+  "verdict": "new",
+  "terminals": [
+   "U1.7",
+   "U1.8"
+  ],
+  "nets": [
+   "RB1_TP"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "U1.8"
+  ],
+  "bbox": [
+   1283,
+   614,
+   1293,
+   619
+  ],
+  "area": 45
+ },
+ {
+  "id": 298,
+  "verdict": "ok",
+  "terminals": [
+   "BR1.3",
+   "C3.2"
+  ],
+  "nets": [
+   "LINE+"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   200,
+   616,
+   219,
+   654
+  ],
+  "area": 474
+ },
+ {
+  "id": 300,
+  "verdict": "ok",
+  "terminals": [
+   "Q4.1",
+   "R23.1"
+  ],
+  "nets": [
+   "Q4_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1855,
+   622,
+   1903,
+   637
+  ],
+  "area": 688
+ },
+ {
+  "id": 301,
+  "verdict": "ok",
+  "terminals": [
+   "NP1.1",
+   "v50"
+  ],
+  "nets": [],
+  "unnamed": [
+   "N_NP1_1"
+  ],
+  "unknown": [],
+  "bbox": [
+   306,
+   628,
+   309,
+   640
+  ],
+  "area": 52
+ },
+ {
+  "id": 302,
+  "verdict": "new",
+  "terminals": [
+   "U1.8",
+   "v51"
+  ],
+  "nets": [
+   "RB3"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "U1.8"
+  ],
+  "bbox": [
+   1245,
+   629,
+   1249,
+   639
+  ],
+  "area": 52
+ },
+ {
+  "id": 303,
+  "verdict": "ok",
+  "terminals": [
+   "TP14.1",
+   "v54"
+  ],
+  "nets": [
+   "VDD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1681,
+   633,
+   1701,
+   654
+  ],
+  "area": 238
+ },
+ {
+  "id": 310,
+  "verdict": "ok",
+  "terminals": [
+   "NP3.1",
+   "R4.1"
+  ],
+  "nets": [
+   "LINE+"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   554,
+   640,
+   571,
+   677
+  ],
+  "area": 476
+ },
+ {
+  "id": 315,
+  "verdict": "ok",
+  "terminals": [
+   "TP17.1",
+   "U1.10"
+  ],
+  "nets": [
+   "RB4_ED"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1527,
+   649,
+   1539,
+   688
+  ],
+  "area": 455
+ },
+ {
+  "id": 323,
+  "verdict": "ok",
+  "terminals": [
+   "v58",
+   "v59"
+  ],
+  "nets": [
+   "VDD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1275,
+   669,
+   1381,
+   690
+  ],
+  "area": 2108
+ },
+ {
+  "id": 327,
+  "verdict": "ok",
+  "terminals": [
+   "TP16.1",
+   "v56"
+  ],
+  "nets": [
+   "MIC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1148,
+   682,
+   1161,
+   694
+  ],
+  "area": 173
+ },
+ {
+  "id": 330,
+  "verdict": "conflict",
+  "terminals": [
+   "R4.1",
+   "R4.2"
+  ],
+  "nets": [
+   "LINE+",
+   "Q6_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   573,
+   694,
+   678,
+   730
+  ],
+  "area": 1097
+ },
+ {
+  "id": 331,
+  "verdict": "ok",
+  "terminals": [
+   "Q4.3",
+   "R24.1"
+  ],
+  "nets": [
+   "Q4_C"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1726,
+   694,
+   1787,
+   746
+  ],
+  "area": 963
+ },
+ {
+  "id": 343,
+  "verdict": "conflict",
+  "terminals": [
+   "TP15.1",
+   "v66",
+   "v70",
+   "v71"
+  ],
+  "nets": [
+   "EAR",
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "TP15.1"
+  ],
+  "bbox": [
+   1068,
+   713,
+   1296,
+   753
+  ],
+  "area": 4047
+ },
+ {
+  "id": 358,
+  "verdict": "ok",
+  "terminals": [
+   "TP17.1",
+   "v72"
+  ],
+  "nets": [
+   "RB4_ED"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1501,
+   733,
+   1513,
+   759
+  ],
+  "area": 282
+ },
+ {
+  "id": 360,
+  "verdict": "conflict",
+  "terminals": [
+   "v65",
+   "v70"
+  ],
+  "nets": [
+   "EAR",
+   "MIC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   946,
+   735,
+   1046,
+   754
+  ],
+  "area": 1465
+ },
+ {
+  "id": 376,
+  "verdict": "ok",
+  "terminals": [
+   "SW2.1",
+   "v73"
+  ],
+  "nets": [
+   "PGC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1790,
+   757,
+   1840,
+   810
+  ],
+  "area": 860
+ },
+ {
+  "id": 378,
+  "verdict": "ok",
+  "terminals": [
+   "TP18.1",
+   "v76"
+  ],
+  "nets": [
+   "PGC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1558,
+   763,
+   1573,
+   779
+  ],
+  "area": 169
+ },
+ {
+  "id": 402,
+  "verdict": "ok",
+  "terminals": [
+   "Q10.3",
+   "TP19.1"
+  ],
+  "nets": [
+   "LED1_K"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1660,
+   816,
+   1740,
+   859
+  ],
+  "area": 1357
+ },
+ {
+  "id": 422,
+  "verdict": "ok",
+  "terminals": [
+   "LED1.1",
+   "TP19.1"
+  ],
+  "nets": [
+   "LED1_K"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1775,
+   862,
+   1794,
+   876
+  ],
+  "area": 183
+ },
+ {
+  "id": 427,
+  "verdict": "ok",
+  "terminals": [
+   "Q7.3",
+   "R7.1"
+  ],
+  "nets": [
+   "Q7_C"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   164,
+   868,
+   344,
+   948
+  ],
+  "area": 2692
+ },
+ {
+  "id": 433,
+  "verdict": "ok",
+  "terminals": [
+   "Q3.3",
+   "Q9.2"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1437,
+   889,
+   1479,
+   931
+  ],
+  "area": 796
+ },
+ {
+  "id": 438,
+  "verdict": "conflict",
+  "terminals": [
+   "LED1.2",
+   "Q10.2",
+   "v83"
+  ],
+  "nets": [
+   "P1_LED",
+   "Q10_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1674,
+   909,
+   1785,
+   977
+  ],
+  "area": 1996
+ },
+ {
+  "id": 442,
+  "verdict": "new",
+  "terminals": [
+   "C6.1",
+   "v78"
+  ],
+  "nets": [
+   "R13_1"
+  ],
+  "unnamed": [
+   "N_C6_1"
+  ],
+  "unknown": [],
+  "bbox": [
+   649,
+   917,
+   661,
+   951
+  ],
+  "area": 424
+ },
+ {
+  "id": 445,
+  "verdict": "new",
+  "terminals": [
+   "C6.2",
+   "v78"
+  ],
+  "nets": [
+   "R13_1"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "C6.2"
+  ],
+  "bbox": [
+   719,
+   919,
+   752,
+   951
+  ],
+  "area": 513
+ },
+ {
+  "id": 447,
+  "verdict": "ok",
+  "terminals": [
+   "Q3.2",
+   "TP20.1"
+  ],
+  "nets": [
+   "EAR"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1348,
+   920,
+   1360,
+   949
+  ],
+  "area": 358
+ },
+ {
+  "id": 448,
+  "verdict": "ok",
+  "terminals": [
+   "Q3.3",
+   "TP23.1"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1339,
+   921,
+   1425,
+   1160
+  ],
+  "area": 5040
+ },
+ {
+  "id": 464,
+  "verdict": "ok",
+  "terminals": [
+   "Q8.1",
+   "R7.2"
+  ],
+  "nets": [
+   "Q8_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   245,
+   967,
+   303,
+   1021
+  ],
+  "area": 952
+ },
+ {
+  "id": 471,
+  "verdict": "ok",
+  "terminals": [
+   "R7.1",
+   "R8.1"
+  ],
+  "nets": [
+   "Q7_C"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   165,
+   982,
+   179,
+   1017
+  ],
+  "area": 468
+ },
+ {
+  "id": 472,
+  "verdict": "ok",
+  "terminals": [
+   "C6.1",
+   "TP4.1"
+  ],
+  "nets": [],
+  "unnamed": [
+   "N_C6_1"
+  ],
+  "unknown": [],
+  "bbox": [
+   650,
+   985,
+   665,
+   1001
+  ],
+  "area": 201
+ },
+ {
+  "id": 483,
+  "verdict": "ok",
+  "terminals": [
+   "Q9.3",
+   "R26.1",
+   "TP22.1"
+  ],
+  "nets": [
+   "Q9_C"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1525,
+   1005,
+   1722,
+   1095
+  ],
+  "area": 3153
+ },
+ {
+  "id": 489,
+  "verdict": "ok",
+  "terminals": [
+   "TP21.1",
+   "v84"
+  ],
+  "nets": [
+   "PGD"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1772,
+   1019,
+   1784,
+   1048
+  ],
+  "area": 361
+ },
+ {
+  "id": 493,
+  "verdict": "ok",
+  "terminals": [
+   "Q9.3",
+   "R27.1"
+  ],
+  "nets": [
+   "Q9_C"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1461,
+   1030,
+   1477,
+   1057
+  ],
+  "area": 346
+ },
+ {
+  "id": 495,
+  "verdict": "ok",
+  "terminals": [
+   "R8.2",
+   "v85"
+  ],
+  "nets": [
+   "R8_R9"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   244,
+   1035,
+   253,
+   1045
+  ],
+  "area": 34
+ },
+ {
+  "id": 501,
+  "verdict": "ok",
+  "terminals": [
+   "v87",
+   "v93"
+  ],
+  "nets": [
+   "PGC"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1419,
+   1049,
+   1433,
+   1188
+  ],
+  "area": 1826
+ },
+ {
+  "id": 511,
+  "verdict": "ok",
+  "terminals": [
+   "NP4.1",
+   "U2.3"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   604,
+   1062,
+   711,
+   1168
+  ],
+  "area": 1335
+ },
+ {
+  "id": 512,
+  "verdict": "ok",
+  "terminals": [
+   "R28.1",
+   "v88"
+  ],
+  "nets": [
+   "R28_R29"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1543,
+   1064,
+   1557,
+   1078
+  ],
+  "area": 167
+ },
+ {
+  "id": 518,
+  "verdict": "ok",
+  "terminals": [
+   "v86",
+   "v92"
+  ],
+  "nets": [
+   "RB4_ED"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1389,
+   1072,
+   1404,
+   1129
+  ],
+  "area": 747
+ },
+ {
+  "id": 542,
+  "verdict": "ok",
+  "terminals": [
+   "R10.1",
+   "U2.1"
+  ],
+  "nets": [
+   "ED_A"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   350,
+   1112,
+   399,
+   1128
+  ],
+  "area": 610
+ },
+ {
+  "id": 554,
+  "verdict": "ok",
+  "terminals": [
+   "R27.2",
+   "R28.2"
+  ],
+  "nets": [
+   "Q10_B"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1485,
+   1126,
+   1506,
+   1138
+  ],
+  "area": 258
+ },
+ {
+  "id": 581,
+  "verdict": "conflict",
+  "terminals": [
+   "C4.2",
+   "C5.1",
+   "C5.2"
+  ],
+  "nets": [
+   "ED_A",
+   "ED_K"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   199,
+   1173,
+   240,
+   1186
+  ],
+  "area": 489
+ },
+ {
+  "id": 582,
+  "verdict": "conflict",
+  "terminals": [
+   "C5.1",
+   "C5.2",
+   "R10.2"
+  ],
+  "nets": [
+   "ED_A",
+   "ED_K"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   274,
+   1172,
+   317,
+   1189
+  ],
+  "area": 543
+ },
+ {
+  "id": 598,
+  "verdict": "ok",
+  "terminals": [
+   "D3.1",
+   "R29.1"
+  ],
+  "nets": [
+   "D3_K"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1584,
+   1199,
+   1606,
+   1210
+  ],
+  "area": 265
+ },
+ {
+  "id": 600,
+  "verdict": "ok",
+  "terminals": [
+   "TP24.1",
+   "v94"
+  ],
+  "nets": [
+   "R28_R29"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1716,
+   1200,
+   1729,
+   1242
+  ],
+  "area": 510
+ },
+ {
+  "id": 605,
+  "verdict": "ok",
+  "terminals": [
+   "C14.1",
+   "TP23.1"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1367,
+   1208,
+   1411,
+   1263
+  ],
+  "area": 936
+ },
+ {
+  "id": 621,
+  "verdict": "new",
+  "terminals": [
+   "R29.1",
+   "R30.1"
+  ],
+  "nets": [
+   "D3_K"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "R30.1"
+  ],
+  "bbox": [
+   1639,
+   1222,
+   1667,
+   1248
+  ],
+  "area": 386
+ },
+ {
+  "id": 630,
+  "verdict": "ok",
+  "terminals": [
+   "R11.1",
+   "TP5.1"
+  ],
+  "nets": [],
+  "unnamed": [
+   "N_R11_1"
+  ],
+  "unknown": [],
+  "bbox": [
+   691,
+   1239,
+   710,
+   1250
+  ],
+  "area": 149
+ },
+ {
+  "id": 643,
+  "verdict": "new",
+  "terminals": [
+   "R30.1",
+   "R30.2",
+   "v97"
+  ],
+  "nets": [
+   "R30_2"
+  ],
+  "unnamed": [],
+  "unknown": [
+   "R30.1"
+  ],
+  "bbox": [
+   1582,
+   1262,
+   1606,
+   1284
+  ],
+  "area": 308
+ },
+ {
+  "id": 664,
+  "verdict": "ok",
+  "terminals": [
+   "C14.1",
+   "v103"
+  ],
+  "nets": [
+   "GND"
+  ],
+  "unnamed": [],
+  "unknown": [],
+  "bbox": [
+   1401,
+   1277,
+   1488,
+   1328
+  ],
+  "area": 1255
+ }
+]

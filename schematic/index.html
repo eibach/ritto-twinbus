@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ritto 7630 schematic (partial)</title>
+<meta name="claude:search" content="A partial circuit diagram of an intercom indoor-unit board, reverse-engineered by continuity tests and photos. Blocks show the bus entry, data transmitter, microphone feed, earpiece driver, door-call input and microcontroller pin use. Solid lines are measured, dashed lines come from photos only.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#111,#e8eaed);--mute:light-dark(#5b6168,#9aa0a6);--acc:#ff4f00;--blk:light-dark(#f3f4f6,#1c1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{max-width:1400px;margin:auto;padding:24px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+p{margin:4px 0;color:var(--mute);max-width:70ch}
+.wrap{max-width:1400px;margin:auto;padding:8px 16px 32px;overflow-x:auto}
+svg{width:100%;min-width:900px;height:auto;display:block}
+.w{fill:none;stroke:var(--ink);stroke-width:2}.d{stroke-dasharray:6 5}
+.r{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fill{fill:var(--ink)}.dot{fill:var(--ink)}
+.blk{fill:var(--blk);stroke:none}
+.lbl{fill:var(--ink);font-size:14px}.sm{fill:var(--mute);font-size:13px}.bt{fill:var(--ink);font-size:16px;font-weight:700}.bt2{fill:var(--ink);font-size:18px;font-weight:700}
+.net{fill:var(--acc);stroke:none}.netd{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+.nl{fill:var(--ink);font-size:13px;font-weight:600}
+.net+text{fill:#fff}
+.key{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.key b{color:var(--ink)}
+</style></head><body>
+<header><h1>Ritto 7630/x0 (HW 16): what is traced so far</h1>
+<p>Everything hangs off LINE+ (bridge pin B3, the rectified bus). Data and speech both leave the phone as current changes on LINE+.</p>
+<div class="key"><span><b>Solid</b> = measured with the meter</span><span><b>Dashed</b> = read from photos only</span><span><b>Orange pill</b> = net name (same name = connected)</span><span><b>Outlined pill</b> = unknown or unconfirmed end</span></div></header>
+<div class="wrap"><svg viewBox="0 0 1370 1000" role="img" aria-label="Partial schematic of the Ritto 7630 board">
+<rect x="20" y="40" width="320" height="250" rx="10" class="blk"/>
+<text x="32" y="62" text-anchor="start" class="bt">1  Bus entry</text>
+<rect x="40" y="109" width="21.6" height="22" rx="11" class="net"/>
+<text x="50.8" y="125" text-anchor="middle" class="nl">a</text>
+<rect x="40" y="189" width="21.6" height="22" rx="11" class="net"/>
+<text x="50.8" y="205" text-anchor="middle" class="nl">b</text>
+<polyline points="62,120 120,120" class="w"/>
+<polyline points="62,200 120,200" class="w"/>
+<rect x="120" y="100" width="100" height="120" class="r"/>
+<text x="170" y="160" text-anchor="middle" class="bt2">MB6S</text>
+<text x="128" y="116" text-anchor="start" class="lbl">B2 ~</text>
+<text x="128" y="214" text-anchor="start" class="lbl">B1 ~</text>
+<text x="214" y="116" text-anchor="end" class="lbl">B3 +</text>
+<text x="214" y="214" text-anchor="end" class="lbl">B4 −</text>
+<polyline points="220,120 260,120" class="w"/>
+<rect x="260" y="109" width="52.0" height="22" rx="11" class="net"/>
+<text x="286.0" y="125" text-anchor="middle" class="nl">LINE+</text>
+<polyline points="220,200 250,200 250,215" class="w"/>
+<polyline points="250,215 250,223" class="w"/>
+<path d="M240,223h20M244,228h12M248,233h4" class="w"/>
+<text x="40" y="262" text-anchor="start" class="lbl">a→B2, b→B1: polarity-free</text>
+<rect x="360" y="40" width="330" height="250" rx="10" class="blk"/>
+<text x="372" y="62" text-anchor="start" class="bt">2  Data transmit</text>
+<rect x="450" y="67" width="52.0" height="22" rx="11" class="net"/>
+<text x="476.0" y="83" text-anchor="middle" class="nl">LINE+</text>
+<polyline points="470,89 470,100" class="w"/>
+<polyline points="470,100 470,109.0" class="w"/>
+<polyline points="470,141.0 470,150" class="w"/>
+<rect x="463" y="109.0" width="14" height="32" class="r"/>
+<text x="482" y="130.0" text-anchor="start" class="lbl">390 Ω</text>
+<polyline points="470,150 470,170" class="w"/>
+<polyline points="470,170 470,175" class="w"/>
+<circle cx="460" cy="210" r="22" class="w"/>
+<polyline points="430,210 452,210" class="w"/>
+<path d="M452,198v24" class="w"/>
+<polyline points="452,204 470,192 470,175" class="w"/>
+<polyline points="452,216 470,228 470,245" class="w"/>
+<path d="M470,228l-9,-1l4,-7z" class="fill"/>
+<text x="486" y="214" text-anchor="start" class="lbl">S78 Darlington</text>
+<polyline points="470,245 470,253" class="w"/>
+<path d="M460,253h20M464,258h12M468,263h4" class="w"/>
+<polyline points="430,210 415,210" class="w"/>
+<circle cx="415" cy="210" r="3.5" class="dot"/>
+<polyline points="375,210 379.0,210" class="w d"/>
+<polyline points="411.0,210 415,210" class="w d"/>
+<rect x="379.0" y="203" width="32" height="14" class="r d"/>
+<text x="395.0" y="198" text-anchor="middle" class="lbl">100 k</text>
+<rect x="315.4" y="199" width="59.599999999999994" height="22" rx="11" class="netd"/>
+<text x="345.2" y="215" text-anchor="middle" class="nl">PIC 17</text>
+<polyline points="415,210 415,232" class="w d"/>
+<polyline points="415,232 415,231.0" class="w d"/>
+<polyline points="415,263.0 415,262" class="w d"/>
+<rect x="408" y="231.0" width="14" height="32" class="r d"/>
+<text x="427" y="252.0" text-anchor="start" class="lbl"></text>
+<text x="372" y="252" text-anchor="end" class="lbl">270 k</text>
+<polyline points="415,262 415,270" class="w"/>
+<path d="M405,270h20M409,275h12M413,280h4" class="w"/>
+<rect x="710" y="40" width="420" height="250" rx="10" class="blk"/>
+<text x="722" y="62" text-anchor="start" class="bt">3  Microphone feed (switched by PIC)</text>
+<rect x="730" y="79" width="52.0" height="22" rx="11" class="net"/>
+<text x="756.0" y="95" text-anchor="middle" class="nl">LINE+</text>
+<polyline points="786,90 800,90" class="w"/>
+<path d="M800,81L822,90L800,99Z" class="fill"/>
+<path d="M822,81v18" class="w"/>
+<text x="811" y="76" text-anchor="middle" class="lbl"></text>
+<polyline points="822,90 950,90 950,175" class="w"/>
+<circle cx="940" cy="210" r="22" class="w"/>
+<polyline points="910,210 932,210" class="w"/>
+<path d="M932,198v24" class="w"/>
+<polyline points="932,204 950,192 950,175" class="w"/>
+<polyline points="932,216 950,228 950,245" class="w"/>
+<path d="M932,204l9,-1l-4,-7z" class="fill"/>
+<text x="966" y="214" text-anchor="start" class="lbl">AD (PNP)</text>
+<polyline points="950,245 950,262" class="w"/>
+<rect x="950" y="251" width="59.599999999999994" height="22" rx="11" class="net"/>
+<text x="979.8" y="267" text-anchor="middle" class="nl">J1 mic</text>
+<polyline points="910,210 895,210" class="w"/>
+<polyline points="855,210 859.0,210" class="w"/>
+<polyline points="891.0,210 895,210" class="w"/>
+<rect x="859.0" y="203" width="32" height="14" class="r"/>
+<text x="875.0" y="198" text-anchor="middle" class="lbl">4.7 k</text>
+<polyline points="855,210 840,210 840,215" class="w"/>
+<circle cx="830" cy="250" r="22" class="w"/>
+<polyline points="800,250 822,250" class="w"/>
+<path d="M822,238v24" class="w"/>
+<polyline points="822,244 840,232 840,215" class="w"/>
+<polyline points="822,256 840,268 840,285" class="w"/>
+<path d="M840,268l-9,-1l4,-7z" class="fill"/>
+<text x="856" y="254" text-anchor="start" class="lbl">1AW</text>
+<polyline points="840,285 840,288" class="w"/>
+<polyline points="840,288 840,296" class="w"/>
+<path d="M830,296h20M834,301h12M838,306h4" class="w"/>
+<polyline points="800,250 790,250" class="w"/>
+<polyline points="750,250 754.0,250" class="w"/>
+<polyline points="786.0,250 790,250" class="w"/>
+<rect x="754.0" y="243" width="32" height="14" class="r"/>
+<text x="770.0" y="238" text-anchor="middle" class="lbl">4.7 k</text>
+<rect x="698.0" y="239" width="52.0" height="22" rx="11" class="net"/>
+<text x="724.0" y="255" text-anchor="middle" class="nl">PIC 2</text>
+<text x="810" y="72" text-anchor="middle" class="lbl">diode</text>
+<rect x="20" y="310" width="530" height="300" rx="10" class="blk"/>
+<text x="32" y="332" text-anchor="start" class="bt">4  Quiet rail (C100) and earpiece driver</text>
+<rect x="40" y="339" width="52.0" height="22" rx="11" class="net"/>
+<text x="66.0" y="355" text-anchor="middle" class="nl">LINE+</text>
+<polyline points="96,350 240,350" class="w"/>
+<polyline points="130,350 130,360" class="w"/>
+<polyline points="130,360 130,374.0" class="w"/>
+<polyline points="130,406.0 130,420" class="w"/>
+<rect x="123" y="374.0" width="14" height="32" class="r"/>
+<text x="142" y="395.0" text-anchor="start" class="lbl">100 k</text>
+<circle cx="130" cy="350" r="3.5" class="dot"/>
+<polyline points="240,350 240,365" class="w"/>
+<polyline points="240,365 240,374.0" class="w"/>
+<polyline points="240,406.0 240,415" class="w"/>
+<rect x="233" y="374.0" width="14" height="32" class="r"/>
+<text x="252" y="395.0" text-anchor="start" class="lbl">100 k</text>
+<polyline points="240,415 240,430" class="w"/>
+<polyline points="130,420 130,465 200,465" class="w"/>
+<circle cx="130" cy="465" r="3.5" class="dot"/>
+<circle cx="230" cy="465" r="22" class="w"/>
+<polyline points="200,465 222,465" class="w"/>
+<path d="M222,453v24" class="w"/>
+<polyline points="222,459 240,447 240,430" class="w"/>
+<polyline points="222,471 240,483 240,500" class="w"/>
+<path d="M240,483l-9,-1l4,-7z" class="fill"/>
+<text x="256" y="469" text-anchor="start" class="lbl">1B</text>
+<polyline points="130,465 130,480" class="w"/>
+<path d="M121,502L130,480L139,502Z" class="fill"/>
+<path d="M118,484l3,-4h18l3,-4" class="w"/>
+<text x="144" y="496" text-anchor="start" class="lbl">zener</text>
+<polyline points="130,502 130,520" class="w"/>
+<polyline points="130,520 130,528" class="w"/>
+<path d="M120,528h20M124,533h12M128,538h4" class="w"/>
+<polyline points="240,500 240,520" class="w"/>
+<circle cx="240" cy="520" r="3.5" class="dot"/>
+<polyline points="240,531 240,541" class="w"/>
+<polyline points="240,549 240,559" class="w"/>
+<path d="M229,541h22M229,549h22" class="w"/>
+<text x="255" y="550" text-anchor="start" class="lbl">100 µF (C100)</text>
+<polyline points="240,559 240,567" class="w"/>
+<path d="M230,567h20M234,572h12M238,577h4" class="w"/>
+<polyline points="240,520 330,520" class="w"/>
+<rect x="330" y="509" width="97.6" height="22" rx="11" class="net"/>
+<text x="378.8" y="525" text-anchor="middle" class="nl">J4 earpiece</text>
+<rect x="372.4" y="339" width="97.6" height="22" rx="11" class="net"/>
+<text x="421.2" y="355" text-anchor="middle" class="nl">J2 earpiece</text>
+<polyline points="470,361 470,430" class="w"/>
+<circle cx="460" cy="465" r="22" class="w"/>
+<polyline points="430,465 452,465" class="w"/>
+<path d="M452,453v24" class="w"/>
+<polyline points="452,459 470,447 470,430" class="w"/>
+<polyline points="452,471 470,483 470,500" class="w"/>
+<path d="M470,483l-9,-1l4,-7z" class="fill"/>
+<text x="486" y="469" text-anchor="start" class="lbl">BCP54</text>
+<polyline points="470,500 470,508" class="w"/>
+<path d="M460,508h20M464,513h12M468,518h4" class="w"/>
+<polyline points="430,465 400,465 400,450" class="w"/>
+<polyline points="400,395 400,406.5" class="w"/>
+<polyline points="400,438.5 400,450" class="w"/>
+<rect x="393" y="406.5" width="14" height="32" class="r"/>
+<text x="412" y="427.5" text-anchor="start" class="lbl">2.2 k</text>
+<rect x="317.6" y="374" width="82.39999999999999" height="22" rx="11" class="netd"/>
+<text x="358.8" y="390" text-anchor="middle" class="nl">receive ?</text>
+<text x="40" y="595" text-anchor="start" class="lbl">C100 is held at Vz − 0.7 V; 100 k feed = reference, not a power rail</text>
+<rect x="570" y="310" width="240" height="300" rx="10" class="blk"/>
+<text x="582" y="332" text-anchor="start" class="bt">5  Handset (cord)</text>
+<rect x="590" y="359" width="29.2" height="22" rx="11" class="net"/>
+<text x="604.6" y="375" text-anchor="middle" class="nl">J1</text>
+<rect x="590" y="439" width="29.2" height="22" rx="11" class="net"/>
+<text x="604.6" y="455" text-anchor="middle" class="nl">J3</text>
+<rect x="590" y="489" width="29.2" height="22" rx="11" class="net"/>
+<text x="604.6" y="505" text-anchor="middle" class="nl">J4</text>
+<rect x="590" y="569" width="29.2" height="22" rx="11" class="net"/>
+<text x="604.6" y="585" text-anchor="middle" class="nl">J2</text>
+<polyline points="620,370 700,370 700,390" class="w"/>
+<circle cx="700" cy="410" r="18" class="w"/>
+<text x="724" y="414" text-anchor="start" class="lbl">mic 7.6 k</text>
+<polyline points="700,428 700,450 620,450" class="w"/>
+<polyline points="620,500 700,500 700,520" class="w"/>
+<rect x="686" y="520" width="28" height="40" class="r"/>
+<text x="724" y="545" text-anchor="start" class="lbl">earpiece 93 Ω</text>
+<polyline points="700,560 700,580 620,580" class="w"/>
+<text x="590" y="470" text-anchor="start" class="sm">J3 = GND</text>
+<rect x="830" y="310" width="520" height="300" rx="10" class="blk"/>
+<text x="842" y="332" text-anchor="start" class="bt">6  ED input (floor-call contact?)</text>
+<rect x="850" y="389" width="36.8" height="22" rx="11" class="net"/>
+<text x="868.4" y="405" text-anchor="middle" class="nl">ED1</text>
+<polyline points="884,400 900,400" class="w"/>
+<polyline points="900,400 914.0,400" class="w"/>
+<polyline points="946.0,400 960,400" class="w"/>
+<rect x="914.0" y="393" width="32" height="14" class="r"/>
+<text x="930.0" y="388" text-anchor="middle" class="lbl">2.2 k</text>
+<polyline points="960,400 1040,400" class="w"/>
+<rect x="1040" y="355" width="150" height="130" rx="6" class="r"/>
+<text x="1115" y="478" text-anchor="middle" class="sm">opto LTV-356T?</text>
+<text x="1046" y="372" text-anchor="start" class="lbl">O1</text>
+<text x="1046" y="404" text-anchor="start" class="lbl">O3</text>
+<text x="1184" y="372" text-anchor="end" class="lbl">O2</text>
+<text x="1184" y="452" text-anchor="end" class="lbl">O4</text>
+<path d="M1085,370L1085,396M1073,381l12,15l12,-15z" class="w"/>
+<polyline points="985,368 996.5,368" class="w d"/>
+<polyline points="1028.5,368 1040,368" class="w d"/>
+<rect x="996.5" y="361" width="32" height="14" class="r d"/>
+<text x="1012.5" y="356" text-anchor="middle" class="lbl">R ?</text>
+<rect x="910.2" y="357" width="74.8" height="22" rx="11" class="netd"/>
+<text x="947.6" y="373" text-anchor="middle" class="nl">? source</text>
+<polyline points="1190,368 1240,368" class="w"/>
+<rect x="1240" y="357" width="97.6" height="22" rx="11" class="net"/>
+<text x="1288.8" y="373" text-anchor="middle" class="nl">PIC 10 · F1</text>
+<polyline points="1190,448 1220,448 1220,470" class="w"/>
+<polyline points="1220,470 1220,478" class="w"/>
+<path d="M1210,478h20M1214,483h12M1218,488h4" class="w"/>
+<rect x="850" y="529" width="36.8" height="22" rx="11" class="net"/>
+<text x="868.4" y="545" text-anchor="middle" class="nl">ED2</text>
+<polyline points="884,540 910,540 910,555" class="w"/>
+<polyline points="910,555 910,563" class="w"/>
+<path d="M900,563h20M904,568h12M908,573h4" class="w"/>
+<text x="850" y="590" text-anchor="start" class="sm">O3 ← 2.2 k ← ED1; O4 = ED2 = GND; LED shunted by 2.2 k + 2 caps (photo)</text>
+<rect x="20" y="630" width="700" height="360" rx="10" class="blk"/>
+<text x="32" y="652" text-anchor="start" class="bt">7  PIC16F628A: what each pin does so far</text>
+<rect x="290" y="670" width="140" height="300" rx="6" class="r"/>
+<text x="360" y="825" text-anchor="middle" class="bt2">PIC</text>
+<polyline points="260,690 290,690" class="w"/>
+<text x="296" y="695" text-anchor="start" class="sm">1</text>
+<text x="254" y="695" text-anchor="end" class="sm">?  ·  RA2</text>
+<polyline points="260,722 290,722" class="w"/>
+<text x="296" y="727" text-anchor="start" class="sm">2</text>
+<text x="254" y="727" text-anchor="end" class="lbl">mic switch (1AW)  ·  RA3</text>
+<polyline points="260,754 290,754" class="w"/>
+<text x="296" y="759" text-anchor="start" class="sm">3</text>
+<text x="254" y="759" text-anchor="end" class="sm">?  ·  RA4</text>
+<polyline points="260,786 290,786" class="w"/>
+<text x="296" y="791" text-anchor="start" class="sm">4</text>
+<text x="254" y="791" text-anchor="end" class="lbl">programming clip  ·  MCLR</text>
+<polyline points="260,818 290,818" class="w"/>
+<text x="296" y="823" text-anchor="start" class="sm">5</text>
+<text x="254" y="823" text-anchor="end" class="lbl">GND  ·  VSS</text>
+<polyline points="260,850 290,850" class="w"/>
+<text x="296" y="855" text-anchor="start" class="sm">6</text>
+<text x="254" y="855" text-anchor="end" class="sm">?  ·  RB0</text>
+<polyline points="260,882 290,882" class="w"/>
+<text x="296" y="887" text-anchor="start" class="sm">7</text>
+<text x="254" y="887" text-anchor="end" class="sm">?  ·  RB1</text>
+<polyline points="260,914 290,914" class="w"/>
+<text x="296" y="919" text-anchor="start" class="sm">8</text>
+<text x="254" y="919" text-anchor="end" class="sm">?  ·  RB2</text>
+<polyline points="260,946 290,946" class="w"/>
+<text x="296" y="951" text-anchor="start" class="sm">9</text>
+<text x="254" y="951" text-anchor="end" class="sm">?  ·  RB3</text>
+<polyline points="430,690 460,690" class="w"/>
+<text x="424" y="695" text-anchor="end" class="sm">18</text>
+<text x="466" y="695" text-anchor="start" class="sm">RA1  ·  ? (receive?)</text>
+<polyline points="430,722 460,722" class="w"/>
+<text x="424" y="727" text-anchor="end" class="sm">17</text>
+<text x="466" y="727" text-anchor="start" class="lbl">RA0  ·  TX Darlington (photo)</text>
+<polyline points="430,754 460,754" class="w"/>
+<text x="424" y="759" text-anchor="end" class="sm">16</text>
+<text x="466" y="759" text-anchor="start" class="sm">RA7  ·  ?</text>
+<polyline points="430,786 460,786" class="w"/>
+<text x="424" y="791" text-anchor="end" class="sm">15</text>
+<text x="466" y="791" text-anchor="start" class="sm">RA6  ·  ?</text>
+<polyline points="430,818 460,818" class="w"/>
+<text x="424" y="823" text-anchor="end" class="sm">14</text>
+<text x="466" y="823" text-anchor="start" class="lbl">VDD  ·  10 µF +</text>
+<polyline points="430,850 460,850" class="w"/>
+<text x="424" y="855" text-anchor="end" class="sm">13</text>
+<text x="466" y="855" text-anchor="start" class="lbl">RB7/PGD  ·  X1 · F3</text>
+<polyline points="430,882 460,882" class="w"/>
+<text x="424" y="887" text-anchor="end" class="sm">12</text>
+<text x="466" y="887" text-anchor="start" class="lbl">RB6/PGC  ·  F2</text>
+<polyline points="430,914 460,914" class="w"/>
+<text x="424" y="919" text-anchor="end" class="sm">11</text>
+<text x="466" y="919" text-anchor="start" class="sm">RB5  ·  ?</text>
+<polyline points="430,946 460,946" class="w"/>
+<text x="424" y="951" text-anchor="end" class="sm">10</text>
+<text x="466" y="951" text-anchor="start" class="lbl">RB4/PGM  ·  opto O2 · F1</text>
+<rect x="740" y="630" width="610" height="360" rx="10" class="blk"/>
+<text x="752" y="652" text-anchor="start" class="bt">8  Connectors and open leads</text>
+<text x="760" y="680" text-anchor="start" class="lbl">Top fingers: a, b, ED1, ED2 | P1 → BW emitter | P2 n.c. | P3 GND</text>
+<text x="760" y="712" text-anchor="start" class="lbl">Bottom fingers: F1 pin 10 · F2 pin 12 (PGC) · F3 pin 13 (PGD)</text>
+<text x="760" y="744" text-anchor="start" class="lbl">F4 GND · F5–F7 not connected</text>
+<text x="760" y="776" text-anchor="start" class="lbl">X1 = pin 13 (jumper to X2 = GND?) · T1 = GND</text>
+<text x="760" y="808" text-anchor="start" class="lbl">Programming: F2/F3/F4 + clip pin 4 (MCLR) + 10 µF + (VDD)</text>
+<text x="760" y="840" text-anchor="start" class="sm">Open: receive input — LINE+ → 47 k → Q4 base (photo)</text>
+<text x="760" y="872" text-anchor="start" class="sm">Open: VDD source — D1 (anode left) beside the 10 µF</text>
+<text x="760" y="904" text-anchor="start" class="sm">Open: P1/LED1 — BW PNP, LED1 across E–C, base not PIC-driven</text>
+<text x="760" y="936" text-anchor="start" class="sm">Open: O1 resistor far end · BCP54 bias · PIC 17 link</text></svg></div></body></html>

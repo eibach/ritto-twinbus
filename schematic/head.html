@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ritto 7630 schematic (partial)</title>
+<meta name="claude:search" content="A partial circuit diagram of an intercom indoor-unit board, reverse-engineered by continuity tests and photos. Blocks show the bus entry, data transmitter, microphone feed, earpiece driver, door-call input and microcontroller pin use. Solid lines are measured, dashed lines come from photos only.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#111,#e8eaed);--mute:light-dark(#5b6168,#9aa0a6);--acc:#ff4f00;--blk:light-dark(#f3f4f6,#1c1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{max-width:1400px;margin:auto;padding:24px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+p{margin:4px 0;color:var(--mute);max-width:70ch}
+.wrap{max-width:1400px;margin:auto;padding:8px 16px 32px;overflow-x:auto}
+svg{width:100%;min-width:900px;height:auto;display:block}
+.w{fill:none;stroke:var(--ink);stroke-width:2}.d{stroke-dasharray:6 5}
+.r{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fill{fill:var(--ink)}.dot{fill:var(--ink)}
+.blk{fill:var(--blk);stroke:none}
+.lbl{fill:var(--ink);font-size:14px}.sm{fill:var(--mute);font-size:13px}.bt{fill:var(--ink);font-size:16px;font-weight:700}.bt2{fill:var(--ink);font-size:18px;font-weight:700}
+.net{fill:var(--acc);stroke:none}.netd{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+.nl{fill:var(--ink);font-size:13px;font-weight:600}
+.net+text{fill:#fff}
+.key{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.key b{color:var(--ink)}
+</style></head><body>
+<header><h1>Ritto 7630/x0 (HW 16): what is traced so far</h1>
+<p>Everything hangs off LINE+ (bridge pin B3, the rectified bus). Data and speech both leave the phone as current changes on LINE+.</p>
+<div class="key"><span><b>Solid</b> = measured with the meter</span><span><b>Dashed</b> = read from photos only</span><span><b>Orange pill</b> = net name (same name = connected)</span><span><b>Outlined pill</b> = unknown or unconfirmed end</span></div></header>
+<div class="wrap"><svg viewBox="0 0 1370 1000" role="img" aria-label="Partial schematic of the Ritto 7630 board">

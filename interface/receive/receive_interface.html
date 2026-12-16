@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TwinBus receive interface</title>
+<meta name="claude:search" content="A circuit diagram of an isolated receive front end that connects a two-wire intercom bus to an ESP32 through an audio transformer. It shows the coupling network, surge protection, clamp diodes, bias divider, a comparator for the data signal and a codec input for speech, with part values.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#111,#e8eaed);--mute:light-dark(#5b6168,#9aa0a6);--acc:#ff4f00;--blk:light-dark(#f3f4f6,#1c1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{max-width:1400px;margin:auto;padding:24px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+p{margin:4px 0;color:var(--mute);max-width:70ch}
+.wrap{max-width:1400px;margin:auto;padding:8px 16px 32px;overflow-x:auto}
+svg{width:100%;min-width:900px;height:auto;display:block}
+.w{fill:none;stroke:var(--ink);stroke-width:2}.d{stroke-dasharray:6 5}
+.r{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fill{fill:var(--ink)}.dot{fill:var(--ink)}
+.blk{fill:light-dark(#fbeee8,#2a1d19);stroke:none}.blk2{fill:light-dark(#e8f4f0,#16241f);stroke:none}
+.lbl{fill:var(--ink);font-size:14px}.sm{fill:var(--mute);font-size:13px}.bt{fill:var(--ink);font-size:16px;font-weight:700}.bt2{fill:var(--ink);font-size:18px;font-weight:700}
+.net{fill:var(--acc);stroke:none}.netd{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+.nl{fill:var(--ink);font-size:13px;font-weight:600}
+.net+text{fill:#fff}
+.key{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.key b{color:var(--ink)}
+</style></head><body>
+<header><h1>TwinBus receive interface (ESP32)</h1>
+<p>Passive, transformer-isolated tap. The same secondary feeds the codec (speech) and an LM393 slicer (FSK data to the RMT receiver). Values are starting points: check the levels at the secondary during a ring before connecting the codec.</p>
+<div class="key"><span><b>Orange pill</b> = net name (same name = connected)</span><span><b>Left</b> = floats with the bus, <b>right</b> = ESP ground</span></div></header>
+<div class="wrap"><svg viewBox="0 0 1290 470" role="img" aria-label="Schematic of the TwinBus receive interface"><rect x="20" y="40" width="330" height="410" rx="12" class="blk"/>
+<text x="36" y="66" text-anchor="start" class="bt">Bus side (floating)</text>
+<rect x="410" y="40" width="850" height="410" rx="12" class="blk2"/>
+<text x="426" y="66" text-anchor="start" class="bt">ESP side</text>
+<rect x="40" y="139" width="21.6" height="22" rx="11" class="net"/>
+<text x="50.8" y="155" text-anchor="middle" class="nl">a</text>
+<rect x="40" y="319" width="21.6" height="22" rx="11" class="net"/>
+<text x="50.8" y="335" text-anchor="middle" class="nl">b</text>
+<polyline points="62,150 150,150" class="w"/>
+<polyline points="62,330 320,330" class="w"/>
+<circle cx="110" cy="150" r="3.5" class="dot"/>
+<circle cx="110" cy="330" r="3.5" class="dot"/>
+<polyline points="110,150 110,218" class="w"/>
+<path d="M101,218L119,218L110,240Z M101,262L119,262L110,240Z" class="fill"/><path d="M98,236l4,4h16l4,4" class="w"/>
+<polyline points="110,262 110,330" class="w"/>
+<text x="126" y="236" text-anchor="start" class="lbl">D1 TVS (optional)</text>
+<text x="126" y="252" text-anchor="start" class="sm">SMBJ36CA</text>
+<polyline points="156,150 166,150" class="w"/>
+<polyline points="174,150 184,150" class="w"/>
+<path d="M166,139v22M174,139v22" class="w"/>
+<text x="170" y="134" text-anchor="middle" class="lbl">C1 100 nF</text>
+<text x="170" y="175" text-anchor="middle" class="sm">MKP X2 275 V~</text>
+<polyline points="184,150 215,150" class="w"/>
+<polyline points="215,150 234.0,150" class="w"/>
+<polyline points="266.0,150 285,150" class="w"/>
+<rect x="234.0" y="143" width="32" height="14" class="r"/>
+<text x="250.0" y="138" text-anchor="middle" class="lbl">R1 2.2 k</text>
+<polyline points="285,150 320,150 320,190" class="w"/>
+<path d="M320,190a12.5,12.5 0 0 1 0,25a12.5,12.5 0 0 1 0,25a12.5,12.5 0 0 1 0,25a12.5,12.5 0 0 1 0,25" class="w"/>
+<polyline points="320,290 320,330" class="w"/>
+<path d="M356,180v120M364,180v120" class="w"/>
+<text x="360" y="170" text-anchor="middle" class="lbl">T1 600:600</text>
+<text x="360" y="322" text-anchor="middle" class="sm">isolation</text>
+<path d="M400,190a12.5,12.5 0 0 0 0,25a12.5,12.5 0 0 0 0,25a12.5,12.5 0 0 0 0,25a12.5,12.5 0 0 0 0,25" class="w"/>
+<polyline points="400,190 400,150" class="w"/>
+<polyline points="400,290 400,330" class="w"/>
+<polyline points="400,150 800,150" class="w"/>
+<polyline points="400,330 680,330" class="w"/>
+<circle cx="450" cy="150" r="3.5" class="dot"/>
+<circle cx="450" cy="330" r="3.5" class="dot"/>
+<polyline points="450,150 450,224.0" class="w"/>
+<polyline points="450,256.0 450,330" class="w"/>
+<rect x="443" y="224.0" width="14" height="32" class="r"/>
+<text x="462" y="245.0" text-anchor="start" class="lbl">R2 10 k</text>
+<circle cx="545" cy="150" r="3.5" class="dot"/>
+<circle cx="545" cy="330" r="3.5" class="dot"/>
+<polyline points="545,150 545,200 530,200 530,222" class="w"/>
+<polyline points="545,200 560,200 560,222" class="w"/>
+<path d="M521,222L539,222L530,242Z" class="fill"/><path d="M521,242h18" class="w"/>
+<path d="M551,242L569,242L560,222Z" class="fill"/><path d="M551,222h18" class="w"/>
+<polyline points="530,242 530,280 560,280 560,242" class="w"/>
+<polyline points="545,280 545,330" class="w"/>
+<text x="572" y="256" text-anchor="start" class="lbl">D2/D3</text>
+<text x="572" y="272" text-anchor="start" class="sm">1N4148</text>
+<rect x="623.2" y="239" width="36.8" height="22" rx="11" class="net"/>
+<text x="641.6" y="255" text-anchor="middle" class="nl">3V3</text>
+<polyline points="660,261 660,275" class="w"/>
+<polyline points="660,275 660,286.5" class="w"/>
+<polyline points="660,318.5 660,330" class="w"/>
+<rect x="653" y="286.5" width="14" height="32" class="r"/>
+<text x="672" y="307.5" text-anchor="start" class="lbl">R3 10 k</text>
+<circle cx="660" cy="330" r="3.5" class="dot"/>
+<polyline points="660,330 660,346.5" class="w"/>
+<polyline points="660,378.5 660,395" class="w"/>
+<rect x="653" y="346.5" width="14" height="32" class="r"/>
+<text x="672" y="367.5" text-anchor="start" class="lbl">R4 10 k</text>
+<polyline points="660,395 660,403" class="w"/>
+<path d="M650,403h20M654,408h12M658,413h4" class="w"/>
+<circle cx="615" cy="330" r="3.5" class="dot"/>
+<polyline points="615,330 615,355" class="w"/>
+<polyline points="615,355 615,365" class="w"/>
+<polyline points="615,373 615,383" class="w"/>
+<path d="M604,365h22M604,373h22" class="w"/>
+<text x="630" y="374" text-anchor="start" class="lbl"></text>
+<text x="603" y="374" text-anchor="end" class="lbl">C2 10 µF</text>
+<polyline points="615,383 615,391" class="w"/>
+<path d="M605,391h20M609,396h12M613,401h4" class="w"/>
+<rect x="680" y="319" width="44.4" height="22" rx="11" class="net"/>
+<text x="702.2" y="335" text-anchor="middle" class="nl">VMID</text>
+<circle cx="690" cy="150" r="3.5" class="dot"/>
+<polyline points="690,150 690,170" class="w"/>
+<polyline points="690,170 690,180" class="w"/>
+<polyline points="690,188 690,198" class="w"/>
+<path d="M679,180h22M679,188h22" class="w"/>
+<text x="705" y="189" text-anchor="start" class="lbl">C3 1 µF</text>
+<polyline points="690,198 690,250 740,250" class="w"/>
+<rect x="740" y="225" width="140" height="50" rx="6" class="r"/>
+<text x="810" y="248" text-anchor="middle" class="bt2">ES8388</text>
+<text x="810" y="266" text-anchor="middle" class="sm">LIN1 (speech)</text>
+<polyline points="800,150 824.0,150" class="w"/>
+<polyline points="856.0,150 880,150" class="w"/>
+<rect x="824.0" y="143" width="32" height="14" class="r"/>
+<text x="840.0" y="138" text-anchor="middle" class="lbl">R5 10 k</text>
+<polyline points="880,150 900,150" class="w"/>
+<circle cx="900" cy="150" r="3.5" class="dot"/>
+<polyline points="900,150 900,185 940,185" class="w"/>
+<path d="M940,165L940,235L1010,200Z" class="r"/>
+<text x="946" y="190" text-anchor="start" class="lbl">+</text>
+<text x="946" y="222" text-anchor="start" class="lbl">−</text>
+<text x="975" y="252" text-anchor="middle" class="sm">LM393 (5 V)</text>
+<polyline points="940,215 920,215" class="w"/>
+<rect x="875.6" y="204" width="44.4" height="22" rx="11" class="net"/>
+<text x="897.8000000000001" y="220" text-anchor="middle" class="nl">VMID</text>
+<polyline points="900,150 900,110" class="w"/>
+<polyline points="900,110 959.0,110" class="w"/>
+<polyline points="991.0,110 1050,110" class="w"/>
+<rect x="959.0" y="103" width="32" height="14" class="r"/>
+<text x="975.0" y="98" text-anchor="middle" class="lbl">R6 1 M (hysteresis)</text>
+<polyline points="1050,110 1050,200" class="w"/>
+<polyline points="1010,200 1140,200" class="w"/>
+<circle cx="1050" cy="200" r="3.5" class="dot"/>
+<circle cx="1110" cy="200" r="3.5" class="dot"/>
+<polyline points="1110,200 1110,190" class="w"/>
+<polyline points="1110,130 1110,144.0" class="w"/>
+<polyline points="1110,176.0 1110,190" class="w"/>
+<rect x="1103" y="144.0" width="14" height="32" class="r"/>
+<text x="1122" y="165.0" text-anchor="start" class="lbl">R7 4.7 k</text>
+<rect x="1073.2" y="107" width="36.8" height="22" rx="11" class="net"/>
+<text x="1091.6000000000001" y="123" text-anchor="middle" class="nl">3V3</text>
+<rect x="1140" y="189" width="112.8" height="22" rx="11" class="net"/>
+<text x="1196.4" y="205" text-anchor="middle" class="nl">GPIO → RMT RX</text>
+<text x="426" y="440" text-anchor="start" class="sm">VMID = 1.65 V. Feed LM393 from 5 V (its inputs must stay below Vcc − 1.5 V); the open-collector output is pulled to 3.3 V.</text></svg></div></body></html>

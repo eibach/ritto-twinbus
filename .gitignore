@@ -1,0 +1,40 @@
+# ---- Third-party material: kept locally, never published (copyright of their owners) ----
+docs/manuals/
+docs/related_projects/
+photos/7630-web/
+photos/4630/
+photos/supply/
+captures/saleae_capture_*
+captures/twinbus_saleae_screenshot.png
+captures/scope_video_frames/
+derived/labelled/4630_back_mirrored.png
+derived/labelled/ritto_7630_board_annotated.png
+
+# ---- Local agent notes (contain local paths and private context) ----
+CLAUDE.md
+
+# ---- Secrets ----
+firmware/twinbus_rx/secrets/
+firmware/twinbus_rx/main/secrets.h
+.env
+
+# ---- Build output, caches, backups ----
+build/
+firmware/twinbus_rx/sdkconfig
+firmware/twinbus_rx/sdkconfig.old
+__pycache__/
+*.pyc
+kicad/ritto7630-backups/
+kicad/*.kicad_prl
+kicad/fp-info-cache
+kicad/*.lck
+*.bak
+tools/kicad/.islands_lab.npy
+tools/kicad/.pcb_baseline.json
+
+# ---- Large intermediates that the scripts can regenerate ----
+derived/front_clahe.png
+derived/back_warped_clahe.png
+derived/front_contrast_warped.png
+derived/xray_front_with_back_copper.png
+local_originals_with_gps/
