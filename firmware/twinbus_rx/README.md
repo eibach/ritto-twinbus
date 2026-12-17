@@ -41,3 +41,10 @@ Entities on the device "Ritto TwinBus":
 
 Topics: `twinbus/status` (online/offline, LWT), `twinbus/bell`, `twinbus/event`, `twinbus/telegram`.
 Repeats (same telegram within 0.5 s) are not published.
+
+## Troubleshooting: telegrams not recognised
+
+The decoder accepts only telegrams with 36 exact A/B words and drops anything else. If events are missing
+and the verbose output (`v` on the serial console) shows `?` in the words, first check the front end (signal level at the comparator, hysteresis,
+trimmer). If the signal is simply marginal, the word decision can be made tolerant of single glitches;
+see "Error handling" in [docs/protocol.md](../../docs/protocol.md#error-handling-and-how-to-make-it-more-robust-if-needed).

@@ -183,6 +183,24 @@ The ESP32 firmware (`firmware/twinbus_rx/main/main.c`) decodes in these steps:
 Offline tools for the same job: `tools/protocol/decode_esp_log.py` (ESP logs, with glitch merging and
 slicing-offset correction) and `tools/docs/make_figures.py` (slices a scope CSV in software).
 
+### Error handling, and how to make it more robust if needed
+
+FM0 itself only **detects** some errors (a level of impossible length); it cannot correct anything.
+The redundancy of TwinBus lies one layer up: every 11-bit word carries a single bit (A or B), A and B
+differ in four bits (positions 5–8), and bells are sent twice and repeated until acknowledged.
+
+The firmware currently uses only the detection part and is deliberately strict: any level that does not
+fit, or any word that is not exactly A or B, discards the whole telegram. A damaged telegram is dropped,
+never misnamed. On our house bus this has been enough; a lost copy of a bell is covered by its repeat.
+
+**If you see telegrams being dropped** (weak signal, long lines, noisy installation: switch on verbose output with `v` on the
+serial console and look for `?` in the decoded words), the word decision can use the redundancy instead of an exact match. The words sit between
+syncs at a fixed spacing, and A and B have the same length; they differ only in the middle section
+(bits 5–8 fast in A, slow in B). Counting the level changes in that window between two syncs, or
+comparing the word with A and B and taking the nearer one, tolerates a single glitch: such a glitch
+shifts the bit sequence but barely changes the count. Not implemented yet; a small change in
+`print_packet()` in `main.c`, best tested offline with `tools/protocol/decode_esp_log.py` on a recorded log first.
+
 ---
 
 ## 7. Open questions
