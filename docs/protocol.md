@@ -170,7 +170,8 @@ Speech during the call is analog on the same two wires (see [line-physics.md](li
 
 ## 6. Decoding it yourself
 
-The ESP32 firmware (`firmware/twinbus_rx/main/main.c`) decodes in these steps:
+The ESP32 firmware (`firmware/twinbus_rx/main/main.c`) decodes in these steps (how the RMT peripheral
+is used, buffering and noise filter: [firmware README](../firmware/twinbus_rx/README.md#how-the-decoder-works)):
 
 1. Capture edge-to-edge level durations (ESP32 RMT peripheral, 1 µs resolution, 2 µs glitch filter,
    a telegram ends after 2 ms without an edge).

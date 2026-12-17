@@ -15,6 +15,50 @@ Keys: `r` raw dump on/off, `n` show noise packets (fewer than 32 levels, under 7
 Build/flash (ESP-IDF 5.5): `. ~/esp/esp-idf/export.sh; idf.py build; idf.py -p /dev/ttyACM1 flash`.
 Log on the PC: `python3 tools/esp32/rx_log.py [--raw] [--seconds N]` (writes `captures/esp32/rx_<time>.log`).
 
+## How the decoder works
+
+The RMT peripheral (made for IR remote controls) is used only as a **hardware timestamp recorder**: in
+receive mode it measures how long each input level lasts, without CPU load. All FM0 decoding is done
+afterwards in software. Everything is in `main/main.c`.
+
+**1. RMT setup** (`app_main`)
+- GPIO 4 receives the LM393 output, already a clean square wave.
+- Resolution 1 MHz (1 tick = 1 µs; one H = 31.25 µs ≈ 31 ticks).
+- Glitch filter 2 µs (`signal_range_min_ns`): shorter spikes are ignored by the hardware.
+- End of packet after 2 ms without an edge (`signal_range_max_ns`). The longest valid level is the
+  213 µs group separator, so 2 ms safely marks the end of a telegram.
+- `mem_block_symbols = 192` with **partial receive** (`en_partial_rx`): a telegram has about 2000 levels
+  and does not fit into the RMT RAM, so the driver hands over chunks of 512 symbols while receiving.
+
+**2. Collecting** (`on_rx`, interrupt context)
+- RMT delivers *symbols*; each holds two levels with duration and level (`duration0/level0`, `duration1/level1`).
+- The callback appends every chunk to one of 4 packet buffers (up to ≈8000 levels each) until the
+  driver reports `is_last` (2 ms of silence).
+- It then queues the buffer number (FreeRTOS queue) and switches to the next buffer. If the main loop
+  falls behind, the packet is dropped and counted.
+
+**3. Re-arming** (main loop)
+- After a finished packet the RMT channel stops. The main loop calls `rmt_receive()` again first and
+  evaluates the packet afterwards.
+- The short gap is harmless, because every telegram starts with ≈10 ms of preamble.
+
+**4. Decoding in software** (`print_packet`)
+1. Flatten the symbols into a list of level durations and drop the final 2 ms idle level.
+2. Classify every duration in units of H: 0.6–1.5 → `1` (H), 1.5–2.5 → `2` (2H), 2.5–3.5 → `3` (word sync),
+   5.5–8 → `G` (group separator), anything else → `x`.
+3. Noise filter: at least 32 levels, at least 75 % valid, and a run of at least 16 × 2H (the 8 kHz preamble).
+   Otherwise the packet only counts as noise.
+4. FM0: 2H → `0`, H + H → `1`, 3H → `|`, G → `#`, anything else → `?`.
+5. Cut words between the separators, starting at the separator before the first `1` (a stray 3H in the
+   preamble must not count as a word). Exactly `11111111000` → A, `11110000000` → B.
+6. With 36 A/B words: look the telegram up in `s_events[]`, print the EVENT line and publish it over MQTT
+   (an identical telegram within 0.5 s is a repeat and not published).
+
+The decoder uses only the **lengths** of the levels, never whether a level is high or low (the RMT
+`level` fields appear only in the raw dump). So the polarity of the comparator output and of the bus
+connection does not matter, which is exactly the FM0 property described in
+[docs/protocol.md](../../docs/protocol.md#2-line-code-biphase-mark-fm0).
+
 ## Event lines (2026-12-16)
 
 Every packet with 36 valid A/B words also prints one line, e.g.
