@@ -110,6 +110,8 @@ Captures in `derived/scope/fe_*` (CSV + PNG).
 - Correction: from the "LM393 connected" captures on, the CH1 probe was switched to ×1 while the scope
   assumed ×10, so those CH1 readings were 10× too high (the "12.4 Vpp" was ≈1.2 Vpp). The ZT703S generator
   is a 3.3 V DAC: level set by `SOUR:LEV:LOW/HIGH` codes 0–4095 (no volts command on the 703S).
+  (Correction 2026-12-18, measured into a scope probe: the code range 0–4095 gives only ≈2.4 Vpp, e.g.
+  codes 853/3243 = 0.507 Vrms sine, 1170/2925 = 0.37 Vrms. Levels set from codes before that are ≈27 % lower than intended.)
 - Module "BUCCK_LM393_PT_V1.1" (EG393): IN → R3 10 k → pin 3 (IN+ A); R1 10 k IN→G; C1, C2, C4 to G
   (input low-pass); pin 2 (IN− A) = trimmer wiper; R9 5.1 k = pin 1 pull-up to V; R7 100 k = pin 1 → output
   transistor base (inverting stage, R6 5.1 k pull-up at OUT). **No hysteresis.** Photos in
@@ -331,3 +333,26 @@ ESP logs (`captures/esp32/`): `house_20261216_092443` (first house run, 4.7 k), 
 
 **Not measured yet on the bus:** a phone telegram unclipped (use 5 V/div), the 1.6 s ring-back tone, speech
 levels during a call, the DC level change on off-hook, during a call and on door release, and bus current.
+
+## 2026-12-18 WM8960 codec test (no bus)
+
+Setup: WM8960 breakout (SparkFun BOB-21250 layout, all solder jumpers factory state) on the ESP32-S3 DevKit, wiring as in
+`firmware/codec_test/README.md`, **VIN from 3V3** (the DevKit has no 5 V pin in use). Firmware `firmware/codec_test`
+(16 kHz, codec I2S master, PGA 0 dB, HP volume 0 dB). Scope ZT703S CH1 ×10, DC; captures `derived/scope/codec_*.csv`,
+ESP log `captures/esp32/codec_levels_20261218.log`.
+
+- I2C: ACK at 0x1A, setup 0 errors (after working around the component bugs listed in the codec_test README).
+- Clocks: measured fs = **16000 Hz** (PLL from the onboard 24 MHz MCLK).
+- Empty LINPUT1: **−91 dBFS RMS** (noise floor).
+- Output, tone −6 dBFS 1 kHz on HP_L: **0.475 Vrms (1.55 Vpp) on 1.63 V DC** (VMID). Before the DAC-volume fix it was
+  15 mVrms (−30 dB, `codec_hpl_dacvol_bug.csv`).
+- Input, generator 1 kHz **0.507 Vrms** into LINPUT1 (`codec_gen_0v5rms.csv`): **−9.0 dBFS RMS, −5.9 dBFS peak**
+  → ADC full scale at PGA 0 dB ≈ **1.42 V peak ≈ 1.0 Vrms**, as in the datasheet. (Meter RMS is relative to a
+  full-scale square, so a full-scale sine reads −3 dBFS RMS.)
+- Loopback LINPUT1 → ESP → HP_L with the generator: **0.479 Vrms** on HP_L, i.e. −0.5 dB end to end, clean
+  (`codec_hpl_loopback.csv`).
+- HP_L wired straight to LINPUT1, tone stepped with `[`: meter peak = tone level − 0.5 dB at every 6 dB step from
+  0 to −60 dBFS (0 dBFS → −0.5 dBFS peak, no clipping; −60 → −59.7). Silence: −91 dBFS RMS. **Linear over 60 dB,
+  ≈88 dB dynamic range.**
+- Conclusion: the codec path works at 16 kHz for speech in and out; full scale ≈1 Vrms in and out.
+  Open: levels and coupling to the bus (needs the speech level on the bus, still unmeasured), PGA steps, mic input.

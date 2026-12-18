@@ -1,0 +1,18 @@
+dependencies:
+  idf:
+    source:
+      type: idf
+    version: 5.5.6
+  jonlidgard/wm8960:
+    component_hash: 0487844f4fd17d0423eee9a630c36c18ba3062af8c14a28c7e7f7294a3820146
+    dependencies: []
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 0.0.3
+direct_dependencies:
+- idf
+- jonlidgard/wm8960
+manifest_hash: c5cff9bf21700da252073f8de9dcc0022dfd6329394f89900ee49005865367ad
+target: esp32s3
+version: 2.0.0

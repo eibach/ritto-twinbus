@@ -5,7 +5,8 @@ https://github.com/sparkfun/SparkFun_Audio_Codec_Breakout_WM8960.
 Data below is from SparkFun's Eagle schematic `sparkfun_wm8960_breakout.sch` (copied unchanged on 2026-12-16 from
 that repository, file `Hardware/Stereo_Audio_Codec_Breakout_WM8960.sch`; © SparkFun Electronics, licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
-**The clone may differ: check it against the real board (photos) before wiring.**
+**Checked on 2026-12-18 against a photo of our board** (printed "sparkfun … v10"): pin labels match the tables
+below, and all solder jumpers are in the factory state (SPKVDD → VIN, AVDD-ISO, LED, I2C closed).
 
 ## Clock
 - **Onboard 24 MHz oscillator Y1 → 10 Ω → MCLK.** No MCLK from the ESP needed; MCLK is not on the headers.
@@ -44,7 +45,8 @@ Inputs are AC-coupled on the board (1 µF series caps, 100 Ω series resistors).
 ## Power
 - **Both 3.3V and VIN are needed:** 3.3V feeds the digital core and the oscillator; VIN feeds the onboard LDO for
   AVDD (jumper AVDD-ISO) and, by default, the speaker supply SPKVDD (3-way jumper: 3.3V / VIN).
-  From the ESP32-S3 board: 3V3 → pin 8, 5 V (USB) → VIN.
+  From the ESP32-S3 board: 3V3 → pin 8; VIN → 5 V (USB) or simply 3V3. With 3.3 V on VIN the LDO drops only a few
+  tens of mV at the small analog current (AVDD ≈ 3.25 V, allowed 1.71–3.6 V); SPKVDD then gets 3.3 V (allowed from 2.7 V).
 - I2C address of the WM8960: 0x1A (7-bit, fixed).
 
 ## For the TwinBus test

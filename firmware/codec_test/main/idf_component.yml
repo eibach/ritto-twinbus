@@ -1,0 +1,4 @@
+dependencies:
+  idf: ">=5.2"
+  # Community port of SparkFun's WM8960 Arduino library (MIT): register-level setters only.
+  jonlidgard/wm8960: "==0.0.3"

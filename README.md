@@ -36,8 +36,8 @@ station would.
 | Receiver (isolated tap → comparator → ESP32-S3) | ✅ running on the house bus, every telegram decoded |
 | Home Assistant integration (MQTT discovery) | ✅ doorbell events, notifications |
 | Reverse-engineered 7630 schematic (KiCad) | 🟡 most of the board; earpiece receive path open |
-| Audio codec (WM8960) | 🔜 next |
-| Transmitter (isolated current sink) | 🔜 after the codec |
+| Audio codec (WM8960) | 🟡 bench test passed (16 kHz in/out, linear over 60 dB); bus coupling open |
+| Transmitter (isolated current sink) | 🔜 next |
 | Own PCB | 🔜 |
 
 ## A look at the bus
@@ -67,6 +67,7 @@ The called phone acknowledges 50 ms later. Its telegram is four times stronger, 
 | [`docs/references.md`](docs/references.md) | External sources (linked, not included) |
 | `docs/codec/` | WM8960 breakout notes for the audio stage |
 | `firmware/twinbus_rx/` | ESP-IDF firmware: RMT receive, FM0 decoder, telegram names, MQTT to Home Assistant |
+| `firmware/codec_test/` | ESP-IDF firmware: WM8960 bring-up (tone, level meter, loopback) |
 | `interface/receive/` | Receive tap design drawing, LM393 module photos |
 | `kicad/` | Reverse-engineered 7630 schematic and board (generated, see `docs/kicad_re_status.md`) |
 | `tools/kicad/`, `tools/image/` | Board-tracing pipeline: photo registration, copper extraction, schematic/board generators |

@@ -1,0 +1,203 @@
+I (24) boot: ESP-IDF v5.5.6 2nd stage bootloader
+I (25) boot: compile time Dec 17 2026 13:29:56
+I (25) boot: chip revision: v0.2
+I (25) boot.esp32s3: Boot SPI Speed : 80MHz
+I (25) boot.esp32s3: SPI Mode       : DIO
+I (25) boot.esp32s3: SPI Flash Size : 2MB
+I (26) boot: Partition Table:
+I (26) boot: ## Label            Usage          Type ST Offset   Length
+I (27) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (28) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (29) boot:  2 factory          factory app      00 00 00010000 00100000
+I (30) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0da9ch ( 55964) map
+I (41) esp_image: segment 1: paddr=0001dac4 vaddr=3fc93400 size=02554h (  9556) load
+I (43) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=1ef00h (126720) map
+I (66) esp_image: segment 3: paddr=0003ef28 vaddr=3fc95954 size=00a20h (  2592) load
+I (67) esp_image: segment 4: paddr=0003f950 vaddr=40374000 size=0f364h ( 62308) load
+I (81) esp_image: segment 5: paddr=0004ecbc vaddr=50000000 size=00020h (    32) load
+I (87) boot: Loaded app from partition at offset 0x10000
+I (89) cpu_start: Multicore app
+I (97) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (98) cpu_start: Pro cpu start user code
+I (98) cpu_start: cpu freq: 160000000 Hz
+I (98) app_init: Application information:
+I (98) app_init: Project name:     codec_test
+I (98) app_init: App version:      06cb5b7
+I (99) app_init: Compile time:     Dec 17 2026 13:29:40
+I (100) app_init: ELF file SHA256:  83e2ac8c1...
+I (100) app_init: ESP-IDF:          v5.5.6
+I (101) efuse_init: Min chip rev:     v0.0
+I (101) efuse_init: Max chip rev:     v0.99 
+I (101) efuse_init: Chip rev:         v0.2
+I (102) heap_init: Initializing. RAM available for dynamic allocation:
+I (103) heap_init: At 3FC97520 len 000521F0 (328 KiB): RAM
+I (103) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (104) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (105) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (107) spi_flash: detected chip: boya
+I (107) spi_flash: flash io: dio
+W (107) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (108) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (109) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (110) main_task: Started on CPU0
+I (156) main_task: Calling app_main()
+
+WM8960 codec test: I2C SDA 8 SCL 9, I2S slave BCLK 5 WS 6 DOUT 7 DIN 15, fs 16000 Hz
+I2C probe 0x1A: ESP_ERR_NOT_FOUND
+no ACK from the codec: check 3.3V, VIN, GND, SDA/SCL. Fix and press i.
+keys: t tone, f tone frequency (300 Hz / 1 kHz / 3 kHz), l loopback LINPUT1 -> HP, m silence,
+      [ / ] tone level -/+ 6 dB (0 ... -60 dBFS), + / - input PGA gain 3 dB steps, b mic bias on/off, i probe + re-init codec, h help
+IN  rms   -9.8 dBFS  peak   -6.4 dBFS  dc      4  | fs  16025 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc      0  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -3.8 dBFS  peak   -0.4 dBFS  dc      4  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz +0 dBFS
+IN  rms   -3.4 dBFS  peak   -0.5 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz +0 dBFS
+IN  rms   -3.4 dBFS  peak   -0.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz +0 dBFS
+IN  rms   -6.1 dBFS  peak   -0.5 dBFS  dc     -5  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms   -9.4 dBFS  peak   -6.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -6 dBFS
+IN  rms  -10.9 dBFS  peak   -6.5 dBFS  dc     -2  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -12 dBFS
+IN  rms  -15.4 dBFS  peak  -12.5 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -12 dBFS
+IN  rms  -15.4 dBFS  peak  -12.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -12 dBFS
+IN  rms  -15.9 dBFS  peak  -12.4 dBFS  dc     -2  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -18 dBFS
+IN  rms  -21.4 dBFS  peak  -18.5 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -18 dBFS
+IN  rms  -21.4 dBFS  peak  -18.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -18 dBFS
+IN  rms  -21.4 dBFS  peak  -18.5 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -18 dBFS
+IN  rms  -26.2 dBFS  peak  -18.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -24 dBFS
+IN  rms  -27.4 dBFS  peak  -24.5 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out tone 1 kHz -24 dBFS
+IN  rms  -27.4 dBFS  peak  -24.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -24 dBFS
+IN  rms  -30.4 dBFS  peak  -24.5 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -30 dBFS
+IN  rms  -33.4 dBFS  peak  -30.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -30 dBFS
+IN  rms  -33.4 dBFS  peak  -30.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -30 dBFS
+IN  rms  -34.9 dBFS  peak  -30.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -36 dBFS
+IN  rms  -39.4 dBFS  peak  -36.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -36 dBFS
+IN  rms  -39.4 dBFS  peak  -36.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -36 dBFS
+IN  rms  -39.9 dBFS  peak  -36.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -42 dBFS
+IN  rms  -45.4 dBFS  peak  -42.4 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -42 dBFS
+IN  rms  -45.4 dBFS  peak  -42.4 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -42 dBFS
+IN  rms  -45.4 dBFS  peak  -42.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -42 dBFS
+IN  rms  -50.3 dBFS  peak  -42.4 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -48 dBFS
+IN  rms  -51.5 dBFS  peak  -48.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -48 dBFS
+IN  rms  -51.4 dBFS  peak  -48.2 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -48 dBFS
+IN  rms  -54.4 dBFS  peak  -48.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -54 dBFS
+IN  rms  -57.5 dBFS  peak  -54.1 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -54 dBFS
+IN  rms  -57.5 dBFS  peak  -54.1 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -54 dBFS
+IN  rms  -58.9 dBFS  peak  -54.1 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -60 dBFS
+IN  rms  -63.6 dBFS  peak  -59.7 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -60 dBFS
+IN  rms  -63.6 dBFS  peak  -59.7 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -60 dBFS
+IN  rms  -63.6 dBFS  peak  -59.7 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -60 dBFS
+IN  rms  -63.6 dBFS  peak  -59.9 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -60 dBFS
+IN  rms  -63.6 dBFS  peak  -59.7 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out tone 1 kHz -60 dBFS
+IN  rms  -63.6 dBFS  peak  -59.7 dBFS  dc     -1  | fs  16006 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -77.0 dBFS  peak  -60.2 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.1 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.6 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.6 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -1  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -1  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -91.0 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.7 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -78.3 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.9 dBFS  peak  -80.8 dBFS  dc     -0  | fs  15999 Hz | PGA +0.00 dB | out silence -60 dBFS
+IN  rms  -90.8 dBFS  peak  -80.8 dBFS  dc     -0  | fs  16000 Hz | PGA +0.00 dB | out silence -60 dBFS
