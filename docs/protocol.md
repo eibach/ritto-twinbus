@@ -16,10 +16,11 @@ Status legend: **confirmed** = measured several times; **observed** = seen, but 
 | Layer | What | Status |
 |---|---|---|
 | Physical | 2-wire bus a/b, ≈30 V DC, data = current modulation by the sender | confirmed, see [line-physics.md](line-physics.md) |
-| Line code | Biphase-mark (FM0), half-cell H = 31.25 µs → 16 kbit/s | confirmed |
+| Line code | Biphase-mark (FM0), half-cell H ≈ 31.25 µs → 16 kbit/s; H differs between devices by more than 10 % | confirmed |
 | Framing | Preamble of 159 zeros, 36 words of 11 bits, word sync = 3H coding violation, group separator = 213 µs | confirmed |
 | Symbols | Only two words occur: **A** = `11111111000`, **B** = `11110000000` → 1 symbol per word, 36 symbols per telegram | confirmed |
-| Telegram | 4 groups of 9 symbols: groups 1–3 = address, group 4 = command | address/command split: hypothesis |
+| Bytes | each group of 9 symbols = 1 byte: 8 data bits (B = 1, LSB first) + even parity | confirmed on every telegram so far; independently found by shin10 on another installation |
+| Telegram | 4 bytes, written 0xG1G2G3G4: bytes 1–3 = sender address, byte 4 = command | address/command split: hypothesis |
 | Transactions | bell → acknowledgement → ring-back tone, otherwise repeat | observed |
 
 ---
@@ -73,6 +74,44 @@ pulse-width-coded symbol of 0.78 ms (word + sync); the FM0 layer below it gives 
 The preamble length varies slightly between telegrams: the first bell telegram of a pair is
 39.37 ms long, its repeat 39.03 ms.
 
+### Timing differs between devices
+
+The stations run on RC oscillators (the 7630's PIC16F628A has a 15 kΩ / capacitor oscillator on RA7), so the
+half-cell H is not exactly 31.25 µs and drifts with temperature. Measured from the preamble of each telegram:
+
+| Sender | H | Source |
+|---|---|---|
+| our door station (bell telegrams) | 31.3–31.8 µs | our ESP32 logs, 2026-12-16 |
+| our phones and the bench 7630 | 32.1–32.3 µs | our ESP32 logs |
+| a door station on another installation | 32.4 µs | logic capture by shin10, decoded here |
+| a 7630 on another installation | **36.0 µs** | same capture |
+
+With a fixed H = 31.25 µs the 2H levels of the 36 µs phone come out at 2.30 H, exactly on the boundary to the
+word sync. **The decoder therefore measures H from each telegram's preamble** (mean of up to 64 preamble levels,
+an even number so that a slicer offset cancels) and classifies in units of that H. Firmware and offline decoder
+do this since 2026-12-19; on our own logs it decodes 64 telegrams instead of 57 and loses none.
+
+### Bytes: 8 data bits + parity per group
+
+Each group of 9 symbols is **one byte**: read **B = 1, A = 0**, the first 8 symbols are the data bits,
+**least significant bit first**, and the 9th symbol is an **even parity bit** (the number of B in a group is
+always even). This holds for every telegram we have recorded (71 telegrams, 7 different ones, no exception), and
+**shin10** found the same reading independently on a different installation (private communication,
+2026-12-18). Written most significant byte first:
+
+| Group | Symbols | Data bits (LSB first) | Parity symbol (B in group) | Byte |
+|---|---|---|---|---|
+| 1 | `AAABABBBA` | 0 0 0 1 0 1 1 1 | A (4) | 0xE8 |
+| 2 | `ABBBABBAB` | 0 1 1 1 0 1 1 0 | B (6) | 0x6E |
+| 3 | `AABAABAAA` | 0 0 1 0 0 1 0 0 | A (2) | 0x24 |
+| 4 | `ABAAAAAAB` | 0 1 0 0 0 0 0 0 | B (2) | 0x02 |
+
+So bell 1 is the telegram **0xE86E2402**: address E8 6E 24, command 02. The command values look like
+plain numbers (0x10, 0x11, 0x12, 0x13, 0x17, 0x31), which supports the reading.
+
+At the level below, the 11-bit word itself can be read the same way: `11111111` + `0` + `00` and
+`11110000` + `0` + `00`, i.e. 8 bits, a parity bit and two stop bits. That explains the trailing `000` of both words.
+
 ---
 
 ## 4. Telegram catalogue
@@ -81,31 +120,33 @@ All telegrams below decoded bit-exact many times; identical actions give identic
 
 ### From the door station / supply
 
-| Event | Groups 1–3 | Group 4 | Notes |
-|---|---|---|---|
-| **Bell 1** | `AAABABBBA ABBBABBAB AABAABAAA` | `ABAAAAAAB` | sent twice 0.20 s apart (see §5) |
-| **Bell 2** | `AAABABBBA ABBBABBAB AABAABAAA` | `BAAAAAAAB` | repeat only if not acknowledged |
+| Event | Groups 1–3 | Group 4 | Code | Notes |
+|---|---|---|---|---|
+| **Bell 1** | `AAABABBBA ABBBABBAB AABAABAAA` | `ABAAAAAAB` | 0xE86E24**02** | sent twice 0.20 s apart (see §5) |
+| **Bell 2** | `AAABABBBA ABBBABBAB AABAABAAA` | `BAAAAAAAB` | 0xE86E24**01** | repeat only if not acknowledged |
 
 Groups 1–3 are the same for both buttons: we read them as the door station's (or supply's) address,
-and group 4 as the button.
+and group 4 as the button number. (Our "bell 2" is button 1.) On a larger installation the last byte runs
+from 1 to 4 per address and the third byte takes values such as 0x04, 0x24, 0x44, so a door station with many
+buttons seems to use several addresses (reported, not seen here).
 
 ### From an indoor station (Wohntelefon 7630)
 
-| Event | Groups 1–3 | Group 4 | Notes |
-|---|---|---|---|
-| **Acknowledge a bell** | station address, e.g. `ABBAAABAB ABAAABBBA ABBBBAAAA` | `BBBABAAAA` | ≈ 50 ms after the bell telegram starts |
-| **Off-hook** (handset lifted) | `AAAAAAAAA ×3` | `AAAABAAAB` | |
-| **On-hook** (handset back) | `AAAAAAAAA ×3` | `BAAABAAAA` | followed by a short burst ≈ 40 ms later |
-| **Door release** (TÜ button) | `AAAAAAAAA ×3` | `ABAABAAAA` | same idle and during a call |
-| **Lautst.** button | `AAAAAAAAA ×3` | `BAAABBAAB` | |
-| **Floor call** (ED contact closed) | `AAAAAAAAA ×3` | `BBAABAAAB` | one telegram per closure |
+| Event | Groups 1–3 | Group 4 | Code | Notes |
+|---|---|---|---|---|
+| **Acknowledge a bell** | station address, e.g. `ABBAAABAB ABAAABBBA ABBBBAAAA` | `BBBABAAAA` | 0x46E21E**17** | ≈ 50 ms after the bell telegram starts; command 0x17 also in shin10's capture |
+| **Off-hook** (handset lifted) | `AAAAAAAAA ×3` | `AAAABAAAB` | 0x00000010 | |
+| **On-hook** (handset back) | `AAAAAAAAA ×3` | `BAAABAAAA` | 0x00000011 | followed by a short burst ≈ 40 ms later; the phone sends it ≈ 0.4–0.5 s after the reed switch closes |
+| **Door release** (TÜ button) | `AAAAAAAAA ×3` | `ABAABAAAA` | 0x00000012 | same idle and during a call |
+| **Lautst.** button (mutes the ringer in our installation) | `AAAAAAAAA ×3` | `BAAABBAAB` | 0x00000031 | reported by shin10: sent on every press **while the handset is lifted**; with the handset down, muting sends nothing and un-muting sends 0x13 (the floor-call code). Not yet checked here |
+| **Floor call** (ED contact closed) | `AAAAAAAAA ×3` | `BBAABAAAB` | 0x00000013 | one telegram per closure; reported to be the same for every floor button in a building; also sent when Lautst. un-mutes with the handset down (reported) |
 
 Observations:
 
 - A phone's **own button telegrams carry no address** (groups 1–3 all A), both on the bench unit
   (never learned into a system) and in the house. Only the **acknowledgement** carries the phone's address.
 - In every telegram sent by a phone, symbol 5 of group 4 is **B**; in both bell telegrams it is **A**.
-  (Observation only; it may be a direction bit.)
+  In the byte view that is bit 4: phone commands are 0x1x/0x3x, bell commands are button numbers.
 - The often quoted third-party logic-analyser capture of a TwinBus system shows the "strong" message
   `AAAABABAA BABABBBBA AAABABAAA BBBABAAAA`, preceded by a weak packet ≈ 35 ms earlier. Group 4 is the
   acknowledgement code: it is a **different phone acknowledging a bell**, and the weak packet was the bell
@@ -206,11 +247,20 @@ shifts the bit sequence but barely changes the count. Not implemented yet; a sma
 
 ## 7. Open questions
 
+- Is the byte reading (B = 1, LSB first, even parity) right in every case? It fits all telegrams so far.
+- **Timing tolerance:** shin10 reports that the word sync of door stations can be as short as ≈80 µs
+  (≈2.5 H). Our decoder accepts the sync from 2.3 H (since 2026-12-18) and measures H per telegram (since
+  2026-12-19, see [Timing differs between devices](#timing-differs-between-devices)). How short does the sync
+  get relative to the sender's own H?
+- The preamble is reported as 158 zeros when the line is already low at the start (159 otherwise).
+
 - What do groups 1–3 encode exactly (serial number? learned address?). How are they assigned when a
   phone is learned (the "Einstellen" button)?
 - Does phone 1 acknowledge bell 2 too (test: disconnect phone 2)?
-- What is the short burst ≈ 40 ms after on-hook (a supply reply)?
+- What is the short burst ≈ 40 ms after on-hook (a supply reply, or the speech path being switched off, as
+  shin10 suspects)? A similar glitch appears on RB0 of another installation's 7630 ≈ 0.3 s after off-hook.
 - Which telegrams does the supply send to start/stop a call, switch the door speaker, or answer a
-  door release? We have only seen what the phones send so far.
+  door release? We have only seen what the phones send so far. shin10 has not seen any supply telegrams
+  either.
 - The learning procedure and the telegrams it produces.
 - What a phone sends when it is called from another phone (internal call), if the kit supports it.

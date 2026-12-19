@@ -117,13 +117,13 @@ void ha_mqtt_start(void)
     ESP_LOGI(TAG, "Wi-Fi starting, device id %s", s_id);
 }
 
-void ha_mqtt_event(const char *type, const char *name, const char *words)
+void ha_mqtt_event(const char *type, const char *name, const char *words, const char *code)
 {
-    char buf[200];
-    snprintf(buf, sizeof buf, "{\"event_type\":\"%s\",\"words\":\"%s\"}", type, words);
+    char buf[240];
+    snprintf(buf, sizeof buf, "{\"event_type\":\"%s\",\"words\":\"%s\",\"code\":\"%s\"}", type, words, code);
     if (!strncmp(type, "bell_", 5)) pub(TOPIC_BELL, buf, false);
     pub(TOPIC_EVENT, buf, false);
-    snprintf(buf, sizeof buf, "{\"words\":\"%s\",\"event\":\"%s\"}", words, name);
+    snprintf(buf, sizeof buf, "{\"words\":\"%s\",\"event\":\"%s\",\"code\":\"%s\"}", words, name, code);
     pub(TOPIC_TELEGRAM, buf, true);
 }
 
@@ -132,5 +132,8 @@ void ha_mqtt_start(void)
 {
     ESP_LOGW("ha_mqtt", "built without main/secrets.h: Wi-Fi/MQTT disabled (see tools/esp32/make_secrets.py)");
 }
-void ha_mqtt_event(const char *type, const char *name, const char *words) { (void)type; (void)name; (void)words; }
+void ha_mqtt_event(const char *type, const char *name, const char *words, const char *code)
+{
+    (void)type; (void)name; (void)words; (void)code;
+}
 #endif

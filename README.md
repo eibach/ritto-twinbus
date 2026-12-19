@@ -29,8 +29,8 @@ station would.
 
 | Part | State |
 |---|---|
-| Line code and telegram framing | ✅ decoded (FM0, 16 kbit/s, 36 A/B symbols in 4 groups) |
-| Telegram catalogue | ✅ bell 1/2, acknowledgement, off-hook, on-hook, door release, Lautst., floor call |
+| Line code and telegram framing | ✅ decoded (FM0, 16 kbit/s, 36 A/B symbols = 4 bytes with parity: 3 address + 1 command) |
+| Telegram catalogue | ✅ bell 1/2, acknowledgement, off-hook, on-hook, door release, Lautst. (mute), floor call |
 | Transactions | ✅ bell → acknowledgement → ring-back, or repeat; ❓ call set-up from the supply side |
 | Bus measurements | ✅ idle, door-station and phone telegrams; ❓ speech, ring-back tone, currents |
 | Receiver (isolated tap → comparator → ESP32-S3) | ✅ running on the house bus, every telegram decoded |
@@ -97,6 +97,7 @@ The called phone acknowledges 50 ms later. Its telegram is four times stronger, 
 
 Telegrams from other installations are very welcome: other door stations, more phones, video units,
 learning sequences. Please open an issue with the `EVENT` lines and a description of what you did.
+In a building with several parties, please mask the addresses (first three bytes) of other people's stations.
 
 ## Acknowledgements
 

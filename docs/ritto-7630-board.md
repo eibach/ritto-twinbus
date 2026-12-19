@@ -49,8 +49,8 @@ voltage changes on a/b (see [line-physics.md](line-physics.md)).
 | 12 | RB6/PGC | "Lautst." button |
 | 13 | RB7/PGD | "TÜ" (door release) button |
 | 14 | VDD | from the Q4 regulator |
-| 15 | RA6 | CLKOUT (test pad) |
-| 16 | RA7 | RC oscillator (15 k / C) |
+| 15 | RA6 | CLKOUT (test pad): a constant square wave at Fosc/4 |
+| 16 | RA7 | RC oscillator (15 k / C): a constant ramp (capacitor charging) at Fosc; sets the phone's bit timing |
 | 17 | RA0 | **transmit**: Darlington base via 100 k |
 | 18 | RA1 | transmit-node feedback (100 k divider), also on edge finger P2 |
 

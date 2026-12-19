@@ -6,7 +6,8 @@ Repairs two defects of weak / DC-shifted signals before decoding:
   2. slicing offset: when the comparator threshold is off-centre, every high level is longer and every
      low level shorter by the same amount (or vice versa). The offset is estimated per segment from
      consecutive pairs and removed, so that each level keeps its own length but the pair sum stays.
-Then levels are classified in half-cells H = 31.25 us: 1 -> '1', 2 -> '2', 3 -> '3', ~7 -> 'G' (group
+Then H is measured from the preamble (preamble_h(), same rule as the firmware; stations differ by >10 %)
+and levels are classified in half-cells H (nominal 31.25 us): 1 -> '1', 2 -> '2', 3 -> '3', ~7 -> 'G' (group
 separator, 213 us), other -> 'x'. FM0 bits: '2' -> 0, '11' -> 1, '3' -> '|', 'G' -> '#'.
 Words of 11 bits between separators are named A = 11111111000, B = 11110000000.
 
@@ -69,11 +70,32 @@ def unskew(lv, win=16):
     return res
 
 
-def units(lv):
+def preamble_h(lv, min_run=16):
+    """mean of the first run of >= min_run levels of 40..100 us (each within 25 % of the level two before) / 2"""
+    d = [x for x, _ in lv]
+    start = n = 0
+    for i, x in enumerate(d):
+        ok = 40 <= x <= 100 and (n < 2 or 0.75 <= x / d[i - 2] <= 4 / 3)
+        if ok:
+            if n == 0:
+                start = i
+            n += 1
+        elif n >= min_run:
+            break
+        else:
+            n = 0
+    if n < min_run:
+        return H
+    m = min(n - 2, 64) & ~1
+    h = sum(d[start + 2:start + 2 + m]) / (2 * m)
+    return h if 26 <= h <= 42 else H
+
+
+def units(lv, h=H):
     u = []
     for d, _ in lv:
-        x = d / H
-        u.append("1" if 0.6 <= x < 1.5 else "2" if x < 2.5 and x >= 1.5 else "3" if 2.5 <= x < 3.6
+        x = d / h
+        u.append("1" if 0.6 <= x < 1.5 else "2" if x < 2.3 and x >= 1.5 else "3" if 2.3 <= x < 3.6
                  else "G" if 5.5 <= x < 8 else "x")
     return "".join(u)
 
@@ -97,6 +119,19 @@ def words(bits):
     return pre, ["".join(NAMES.get(w, "?")) if len(w) == 11 else f"{{{w}}}" for w in ws]
 
 
+def code(seq):
+    """4 groups of 9 words -> 0xG1G2G3G4 (B = 1, LSB first, 9th word = even parity); '' if not 36 A/B words"""
+    if len(seq) < 36 or "?" in seq[:36]:
+        return ""
+    c, bad = 0, ""
+    for g in range(4):
+        grp = seq[9 * g:9 * g + 9]
+        c = (c << 8) | sum(1 << b for b in range(8) if grp[b] == "B")
+        if grp.count("B") % 2:
+            bad += str(g + 1)
+    return f" 0x{c:08X}" + (f" PARITY!{bad}" if bad else "")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("log")
@@ -110,15 +145,17 @@ def main():
         if not p["raw"] or p["first"] is None:
             continue
         lv = unskew(deglitch(p["raw"], p["first"]))
-        u = units(lv)
+        h = preamble_h(lv)
+        u = units(lv, h)
         bits = fm0(u)
         pre, ws = words(bits)
         dt = "" if prev is None else f"+{p['t'] - prev:.2f}"
         prev = p["t"]
         good = sum(1 for w in ws if w in ("A", "B"))
         seq = "".join(w if w in ("A", "B") else "?" for w in ws)
-        print(f"{p['kind']} {p['n']:3d} {p['t']:8.2f}s {dt:>8s} levels {len(lv):4d} bad {u.count('x'):3d} "
-              f"pre {len(pre):3d} words {len(ws):2d} ok {good:2d} | " + " ".join(seq[i:i + 9] for i in range(0, len(seq), 9)))
+        print(f"{p['kind']} {p['n']:3d} {p['t']:8.2f}s {dt:>8s} H {h:4.1f} levels {len(lv):4d} bad {u.count('x'):3d} "
+              f"pre {len(pre):3d} words {len(ws):2d} ok {good:2d} | " + " ".join(seq[i:i + 9] for i in range(0, len(seq), 9))
+              + code(seq))
         if a.units:
             print("   units", u)
             print("   bits ", bits)

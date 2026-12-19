@@ -44,14 +44,21 @@ afterwards in software. Everything is in `main/main.c`.
 
 **4. Decoding in software** (`print_packet`)
 1. Flatten the symbols into a list of level durations and drop the final 2 ms idle level.
-2. Classify every duration in units of H: 0.6–1.5 → `1` (H), 1.5–2.5 → `2` (2H), 2.5–3.5 → `3` (word sync),
+2. Measure H from the preamble (`preamble_h()`: the first run of ≥ 16 levels of 40–100 µs, each within 25 % of
+   the level two before; mean of up to 64 of them, an even number so a slicer offset cancels; nominal 31.25 µs if
+   none is found or the result is outside 26–42 µs). Devices differ by more than 10 %, see
+   [protocol.md](../../docs/protocol.md#timing-differs-between-devices). The PKT line shows it as `Hus=`.
+   Then classify every duration in units of that H: 0.6–1.5 → `1` (H), 1.5–2.3 → `2` (2H), 2.3–3.5 → `3` (word sync;
+   door stations are reported to send it as short as ≈2.56 H, so the bound was lowered from 2.5 H on 2026-12-18),
    5.5–8 → `G` (group separator), anything else → `x`.
 3. Noise filter: at least 32 levels, at least 75 % valid, and a run of at least 16 × 2H (the 8 kHz preamble).
    Otherwise the packet only counts as noise.
 4. FM0: 2H → `0`, H + H → `1`, 3H → `|`, G → `#`, anything else → `?`.
 5. Cut words between the separators, starting at the separator before the first `1` (a stray 3H in the
    preamble must not count as a word). Exactly `11111111000` → A, `11110000000` → B.
-6. With 36 A/B words: look the telegram up in `s_events[]`, print the EVENT line and publish it over MQTT
+6. With 36 A/B words: compute the 4-byte code (each group of 9 = 8 data bits, B = 1, LSB first, + even parity;
+   see [docs/protocol.md](../../docs/protocol.md#bytes-8-data-bits--parity-per-group)), look the telegram up in
+   `s_events[]`, print the EVENT line and publish it over MQTT
    (an identical telegram within 0.5 s is a repeat and not published).
 
 The decoder uses only the **lengths** of the levels, never whether a level is high or low (the RMT
@@ -63,10 +70,13 @@ connection does not matter, which is exactly the FM0 property described in
 
 Every packet with 36 valid A/B words also prints one line, e.g.
 
-    EVENT t=47319.488 ms BELL 2               | AAABABBBA ABBBABBAB AABAABAAA BAAAAAAAB
-    EVENT t=47519.900 ms BELL 2               | ... (repeat)
+    EVENT t=47319.488 ms BELL 2               0xE86E2401 | AAABABBBA ABBBABBAB AABAABAAA BAAAAAAAB
+    EVENT t=47519.900 ms BELL 2               0xE86E2401 | ... (repeat)
 
-Names come from `s_events[]` in `main.c` (bell 1/2, phone reply, off-/on-hook, door open, Lautst., ED);
+The hex value is the telegram as 4 bytes (address E8 6E 24, command 01). A group with odd parity is flagged
+`PARITY!n` (n = bit mask of the bad groups); none has occurred so far.
+
+Names come from `s_events[]` in `main.c` (bell 1/2, phone reply, off-/on-hook, door open, Lautst. = mute, ED);
 anything else is `UNKNOWN`. A telegram identical to the previous one within 0.5 s is marked `(repeat)`.
 Key `v` hides the PKT/FM0/RAW lines so that only EVENT lines remain. The 213 µs group separator now prints as `#`.
 
@@ -84,7 +94,16 @@ Entities on the device "Ritto TwinBus":
 - `sensor.ritto_twinbus_letztes_telegramm` (words of the last telegram; attribute `event`)
 
 Topics: `twinbus/status` (online/offline, LWT), `twinbus/bell`, `twinbus/event`, `twinbus/telegram`.
-Repeats (same telegram within 0.5 s) are not published.
+Payloads carry `words` and, since 2026-12-18, `code` (the 4-byte hex value). Repeats (same telegram within 0.5 s)
+are not published.
+
+### Privacy
+
+The receiver publishes **every** telegram it decodes, including the sender address. In a single-family house
+that is only your own equipment. In a building with several parties, the bus also carries your neighbours'
+bells, door releases and call events, and Home Assistant's recorder would store them. That is personal data of
+other people (GDPR in the EU). In such a building, publish only the telegrams addressed to or sent by your own
+stations (filter in `print_event()` before `ha_mqtt_event()`), or exclude the entities from the recorder.
 
 ## Troubleshooting: telegrams not recognised
 

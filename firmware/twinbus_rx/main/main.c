@@ -8,6 +8,8 @@
 // FM0 / biphase-mark as decoded from the third-party capture (see CLAUDE.md):
 //   half-cell H = 31.25 us; "1" = two H levels (one 16 kHz cycle); "0" = one 2H level (half 8 kHz cycle);
 //   3H level = coding violation used as word sync, printed as '|'.
+// H is measured per packet from the preamble (preamble_h()): stations run on RC oscillators and differ by
+// more than 10 % (a phone at 36.0 us next to a door station at 32.4 us on another installation).
 //
 // Serial console: UART0 (USB-UART bridge) at 921600 Bd. Keys: r = raw dump on/off, n = show noise, s = statistics.
 // Packets with < MIN_LEVELS levels, < MIN_VALID_PCT % valid H/2H/3H levels or no run of MIN_PREAMBLE 2H levels
@@ -29,7 +31,9 @@
 #define RES_HZ         1000000    // 1 tick = 1 us
 #define GLITCH_NS      2000       // pulses shorter than 2 us are ignored by the RMT filter
 #define IDLE_US        2000       // no edge for 2 ms = end of packet
-#define H_US           31.25f
+#define H_US           31.25f     // nominal half-cell; the decoder uses the preamble measurement
+#define H_MIN_US       26.0f      // accepted range for the preamble measurement (else nominal)
+#define H_MAX_US       42.0f
 #define NBUF           4
 #define PKT_SYMBOLS    4096       // 8192 levels per packet buffer (~250 ms of 16 kHz)
 #define RX_CHUNK       512        // driver buffer, copied out in the callback (partial RX)
@@ -104,11 +108,32 @@ static const event_t s_events[] = {
     { NULL,       "AAAABAAAB", "OFF-HOOK", "off_hook" },
     { NULL,       "BAAABAAAA", "ON-HOOK", "on_hook" },
     { NULL,       "ABAABAAAA", "DOOR OPEN (TUE)", "door_open" },
-    { NULL,       "BAAABBAAB", "LAUTST.", "lautst" },
+    { NULL,       "BAAABBAAB", "LAUTST. (MUTE)", "lautst" },
     { NULL,       "BBAABAAAB", "FLOOR CALL (ED)", "floor_call" },
 };
 
 static bool s_verbose = true;
+
+// Byte view (hypothesis, 2026-12-18, consistent with every telegram seen so far): each group of 9 words is one
+// byte, word B = 1, A = 0, least significant bit first, 9th word = even parity over the 8 data words (the number
+// of B in a group is even). Written MSB first as 0xG1G2G3G4: group 4 is the command (e.g. 0x10 off-hook), groups
+// 1-3 the sender address (000000 for a phone's own keys). Returns a 4-bit mask of groups whose parity fails.
+static unsigned telegram_code(const char *w, uint32_t *code)
+{
+    unsigned bad = 0;
+    *code = 0;
+    for (int g = 0; g < 4; g++) {
+        unsigned byte = 0, ones = 0;
+        for (int b = 0; b < 9; b++) {
+            if (w[9 * g + b] != 'B') continue;
+            ones++;
+            if (b < 8) byte |= 1u << b;
+        }
+        if (ones & 1) bad |= 1u << g;
+        *code = (*code << 8) | byte;
+    }
+    return bad;
+}
 
 static void print_event(const char *w, int64_t t_us)
 {
@@ -123,13 +148,41 @@ static void print_event(const char *w, int64_t t_us)
     }
     bool repeat = strncmp(w, last, 36) == 0 && t_us - last_t < 500000;
     memcpy(last, w, 36); last[36] = 0; last_t = t_us;
-    printf("\nEVENT t=%lld.%03lld ms %-20s | %.9s %.9s %.9s %.9s%s\n", t_us / 1000, t_us % 1000, name,
+    uint32_t code;
+    unsigned bad = telegram_code(w, &code);
+    char cs[32];
+    if (bad) snprintf(cs, sizeof cs, "0x%08lX PARITY!%X", (unsigned long)code, bad);
+    else snprintf(cs, sizeof cs, "0x%08lX", (unsigned long)code);
+    printf("\nEVENT t=%lld.%03lld ms %-20s %s | %.9s %.9s %.9s %.9s%s\n", t_us / 1000, t_us % 1000, name, cs,
            w, w + 9, w + 18, w + 27, repeat ? " (repeat)" : "");
     if (!repeat) {
         char ws[40];
         snprintf(ws, sizeof ws, "%.9s %.9s %.9s %.9s", w, w + 9, w + 18, w + 27);
-        ha_mqtt_event(type, name, ws);
+        ha_mqtt_event(type, name, ws, cs);
     }
+}
+
+// Half-cell H from the preamble: the first run of >= MIN_PREAMBLE levels of 40..100 us (2H of
+// H = 20..50 us), each within 25 % of the level two before (same polarity, so a slicer offset does not break the run). The mean of an even number of levels cancels
+// the slicer offset (high levels longer, low levels shorter). Falls back to H_US.
+static float preamble_h(const uint16_t *dur, size_t nd)
+{
+    size_t start = 0, n = 0;
+    for (size_t i = 0; i < nd; i++) {
+        bool ok = dur[i] >= 40 && dur[i] <= 100 &&
+                  (n < 2 || (dur[i] * 4 >= dur[i - 2] * 3 && dur[i] * 3 <= dur[i - 2] * 4));
+        if (ok) { if (n == 0) start = i; n++; }
+        else if (n >= MIN_PREAMBLE) break;
+        else n = 0;
+    }
+    if (n < MIN_PREAMBLE) return H_US;
+    // skip the first 2 levels (start-up), use at most 64, keep the count even
+    size_t a = start + 2, m = n - 2 > 64 ? 64 : n - 2;
+    m &= ~(size_t)1;
+    uint32_t sum = 0;
+    for (size_t i = a; i < a + m; i++) sum += dur[i];
+    float h = sum / (2.0f * m);
+    return (h >= H_MIN_US && h <= H_MAX_US) ? h : H_US;
 }
 
 static void print_packet(const pkt_t *p)
@@ -149,16 +202,17 @@ static void print_packet(const pkt_t *p)
 
     uint32_t total = 0, c1 = 0, c2 = 0, c3 = 0, cg = 0, bad = 0, dmin = 0xffff, dmax = 0;
     static char units[PKT_SYMBOLS * 2 + 1];
+    const float h = preamble_h(dur, nd);
     for (size_t i = 0; i < nd; i++) {
         uint32_t d = dur[i];
         total += d;
         if (d < dmin) dmin = d;
         if (d > dmax) dmax = d;
-        float u = d / H_US;
+        float u = d / h;
         char c;
         if (u >= 0.6f && u < 1.5f)      { c = '1'; c1++; }
-        else if (u >= 1.5f && u < 2.5f) { c = '2'; c2++; }
-        else if (u >= 2.5f && u < 3.5f) { c = '3'; c3++; }
+        else if (u >= 1.5f && u < 2.3f) { c = '2'; c2++; }
+        else if (u >= 2.3f && u < 3.5f) { c = '3'; c3++; }   // word sync: door stations send it as short as ~2.56 H
         else if (u >= 5.5f && u < 8.0f) { c = 'G'; cg++; }   // 213 us group separator
         else                            { c = 'x'; bad++; }
         units[i] = c;
@@ -213,9 +267,9 @@ static void print_packet(const pkt_t *p)
     int64_t t_start = p->t_end_us - total - (p->last ? IDLE_US : 0);
     if (telegram) print_event(words, t_start);
     if (!s_verbose) { fflush(stdout); return; }
-    printf("\n%s %lu t=%lld.%03lld ms len=%lu.%03lu ms levels=%u first=%d H=%lu 2H=%lu 3H=%lu other=%lu min=%lu max=%lu us%s%s\n",
+    printf("\n%s %lu t=%lld.%03lld ms len=%lu.%03lu ms levels=%u first=%d Hus=%.1f H=%lu 2H=%lu 3H=%lu other=%lu min=%lu max=%lu us%s%s\n",
            noise ? "NOISE" : "PKT", (unsigned long)(noise ? s_nnoise : ++s_npkt), t_start / 1000, t_start % 1000,
-           (unsigned long)(total / 1000), (unsigned long)(total % 1000), (unsigned)nd, nd ? lvl[0] : -1,
+           (unsigned long)(total / 1000), (unsigned long)(total % 1000), (unsigned)nd, nd ? lvl[0] : -1, (double)h,
            (unsigned long)c1, (unsigned long)c2, (unsigned long)c3, (unsigned long)bad,
            (unsigned long)(nd ? dmin : 0), (unsigned long)dmax,
            p->last ? "" : " CONT", p->truncated ? " TRUNC" : "");
