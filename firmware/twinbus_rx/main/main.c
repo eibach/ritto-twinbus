@@ -108,7 +108,7 @@ static const event_t s_events[] = {
     { NULL,       "AAAABAAAB", "OFF-HOOK", "off_hook" },
     { NULL,       "BAAABAAAA", "ON-HOOK", "on_hook" },
     { NULL,       "ABAABAAAA", "DOOR OPEN (TUE)", "door_open" },
-    { NULL,       "BAAABBAAB", "LAUTST. (MUTE)", "lautst" },
+    { NULL,       "BAAABBAAB", "LAUTST. (HANDSET UP)", "lautst" },
     { NULL,       "BBAABAAAB", "FLOOR CALL (ED)", "floor_call" },
 };
 

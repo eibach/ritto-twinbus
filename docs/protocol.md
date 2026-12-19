@@ -138,8 +138,22 @@ buttons seems to use several addresses (reported, not seen here).
 | **Off-hook** (handset lifted) | `AAAAAAAAA ×3` | `AAAABAAAB` | 0x00000010 | |
 | **On-hook** (handset back) | `AAAAAAAAA ×3` | `BAAABAAAA` | 0x00000011 | followed by a short burst ≈ 40 ms later; the phone sends it ≈ 0.4–0.5 s after the reed switch closes |
 | **Door release** (TÜ button) | `AAAAAAAAA ×3` | `ABAABAAAA` | 0x00000012 | same idle and during a call |
-| **Lautst.** button (mutes the ringer in our installation) | `AAAAAAAAA ×3` | `BAAABBAAB` | 0x00000031 | reported by shin10: sent on every press **while the handset is lifted**; with the handset down, muting sends nothing and un-muting sends 0x13 (the floor-call code). Not yet checked here |
-| **Floor call** (ED contact closed) | `AAAAAAAAA ×3` | `BBAABAAAB` | 0x00000013 | one telegram per closure; reported to be the same for every floor button in a building; also sent when Lautst. un-mutes with the handset down (reported) |
+| **Lautst.** button with the handset **lifted** | `AAAAAAAAA ×3` | `BAAABBAAB` | 0x00000031 | sent on every press; on another installation this switches the stair light. See [Lautst.: mute or light](#lautst-mute-or-light) |
+| **Floor call** (ED contact closed) | `AAAAAAAAA ×3` | `BBAABAAAB` | 0x00000013 | one telegram per closure; reported to be the same for every floor button in a building; also sent when Lautst. un-mutes the ringer with the handset down (reported) |
+
+### Lautst.: mute or light
+
+The Lautst. button has two meanings, depending on the hook switch (reported by shin10, 2026-12-19):
+
+- **Handset down:** it toggles the phone's own ringer mute. Muting sends **nothing**; un-muting sends **0x13**,
+  the same code as a floor call.
+- **Handset lifted:** every press sends **0x31**. On shin10's installation this switches the stair light; on ours
+  no effect has been noticed so far.
+
+This explains why we first read the button as "mute" while shin10 read 0x31 as "light". Our bench 7630 has no
+magnet on its hook reed switch, so it always behaves as if the handset is lifted and sent 0x31 for Lautst.
+In the house log of 2026-12-16 (packets 4–7) a phone sent 0x31 twice and later 0x13; whether the handset was
+lifted at the time was not noted. To check: press Lautst. twice with the handset down, then twice with it lifted.
 
 Observations:
 

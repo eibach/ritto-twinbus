@@ -76,7 +76,7 @@ Every packet with 36 valid A/B words also prints one line, e.g.
 The hex value is the telegram as 4 bytes (address E8 6E 24, command 01). A group with odd parity is flagged
 `PARITY!n` (n = bit mask of the bad groups); none has occurred so far.
 
-Names come from `s_events[]` in `main.c` (bell 1/2, phone reply, off-/on-hook, door open, Lautst. = mute, ED);
+Names come from `s_events[]` in `main.c` (bell 1/2, phone reply, off-/on-hook, door open, Lautst. with the handset lifted, ED; Lautst. with the handset down sends nothing or the ED code, see [protocol.md](../../docs/protocol.md#lautst-mute-or-light));
 anything else is `UNKNOWN`. A telegram identical to the previous one within 0.5 s is marked `(repeat)`.
 Key `v` hides the PKT/FM0/RAW lines so that only EVENT lines remain. The 213 µs group separator now prints as `#`.
 
